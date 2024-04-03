@@ -1,0 +1,12 @@
+.container {
+  @apply w-full grid xs:grid-cols-1 lg:grid-cols-3 bg-white bg-opacity-90 rounded-lg gap-2;
+  .content {
+    @apply w-full lg:col-span-2 grid gap-2 border-2 border-ownGray-200 p-2 rounded-lg;
+    .description {
+      @apply font-bold text-sm leading-5;
+    }
+  }
+  .chartContent {
+    @apply w-full flex flex-col justify-center items-center border-2 border-ownGray-200 p-2 rounded-lg;
+  }
+}

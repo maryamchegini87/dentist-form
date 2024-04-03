@@ -1,0 +1,29 @@
+// .content {
+//   @apply flex flex-wrap flex-col gap-2;
+//   .questionContent {
+//     @apply w-full flex flex-wrap items-center justify-between;
+//     .label {
+//       @apply inline-flex;
+//     }
+//     .guideContent {
+//       .guideContentButton {
+//         @apply bg-gray-200 p-2 rounded-xl hover:bg-gray-300;
+//       }
+//     }
+//   }
+//   .field {
+//     .select__multi-value {
+//       display: none !important;
+//     }
+//     @apply w-full rounded-lg border-2 border-gray-200 hover:border-gray-300 focus:ring-1 focus:ring-gray-200;
+//   }
+//   .fieldError {
+//     @apply border-red-500;
+//   }
+//   .educationalContentWrapper {
+//     @apply mb-2 mt-4 w-full;
+//     .educationalContentButton {
+//       @apply flex w-full justify-center items-center gap-2 bg-gray-100 rounded-md p-2 hover:bg-gray-300;
+//     }
+//   }
+// }

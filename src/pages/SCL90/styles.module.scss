@@ -1,0 +1,10 @@
+.container {
+  @apply flex flex-col justify-center gap-2 rounded-lg p-2 bg-white bg-opacity-90;
+  .header {
+    @apply font-bold text-sm leading-5;
+  }
+}
+
+// .description {
+//   @apply mb-4 justify-center text-center font-bold text-xl;
+// }

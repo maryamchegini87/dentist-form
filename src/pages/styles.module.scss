@@ -1,0 +1,6 @@
+.container {
+  @apply min-h-screen bg-white relative bg-fixed bg-no-repeat bg-opacity-35 md:bg-center;
+  .content {
+    @apply p-2 flex flex-col items-center justify-center gap-2;
+  }
+}

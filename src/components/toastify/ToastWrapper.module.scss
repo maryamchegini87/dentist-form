@@ -1,0 +1,21 @@
+.toast-wrapper {
+  position: relative;
+
+  .Toastify__toast-container {
+    &.Toastify__toast-container--top-center {
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
+  .Toastify__toast {
+    &.Toastify__toast--success {
+      background-color: #5cb85c;
+    }
+
+    &.Toastify__toast--error {
+      background-color: #d9534f;
+    }
+  }
+}

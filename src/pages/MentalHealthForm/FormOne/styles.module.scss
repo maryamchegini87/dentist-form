@@ -1,0 +1,16 @@
+.container {
+  @apply grid md:grid-rows-1 lg:grid-cols-4 gap-2;
+  .contentLarge {
+    @apply bg-white bg-opacity-90 grid grid-cols-1 lg:col-span-2 border-2 border-ownGray-200 p-2 rounded-lg;
+  }
+  .contentSmall {
+    @apply bg-white bg-opacity-90 grid items-center gap-2 md:grid-cols-2 lg:grid-cols-1 border-2 border-ownGray-200 p-2 rounded-lg;
+  }
+}
+.description {
+  @apply font-bold text-xl;
+}
+
+.header {
+  @apply font-bold text-sm leading-5 text-white;
+}

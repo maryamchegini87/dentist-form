@@ -1,0 +1,40 @@
+.content {
+  @apply w-full flex flex-col gap-2 font-semibold;
+  .label {
+    @apply inline-flex text-xs leading-5  text-ownGray-900;
+  }
+  .innerDivider {
+    @apply w-full;
+    .pos {
+      @apply relative w-full;
+      .field {
+        @apply w-full text-sm rounded-lg border-2 bg-white border-ownGray-200  hover:border-ownGray-300 focus:ring-1 focus:ring-ownGray-200;
+      }
+      .fieldError {
+        @apply border-ownRed-400;
+      }
+      .span {
+        @apply absolute text-sm left-0 top-1/2 translate-x-1/2 -translate-y-1/2;
+      }
+    }
+    .button {
+      @apply p-2 bg-ownGray-100 rounded-md hover:bg-ownGray-200;
+    }
+  }
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  &::before {
+    position: absolute;
+  }
+  opacity: 1;
+  max-width: max-content;
+  padding-left: 10px;
+  padding-right: 10px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
