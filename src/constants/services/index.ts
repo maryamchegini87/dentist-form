@@ -9,3 +9,4 @@ export const AUTH_JobId = 26;
 
 // Dentistry
 export const Header_JobId = 0;
+export const OpgUploader_JobId = 0;

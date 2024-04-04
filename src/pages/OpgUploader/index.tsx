@@ -2,8 +2,9 @@ import Header from "components/header";
 import { Button, TextInput } from "components/partials";
 import Textarea from "components/partials/Textarea";
 import Toastify from "components/toastify";
-import { Header_JobId } from "constants/services";
+import { Header_JobId, OpgUploader_JobId } from "constants/services";
 import { HeaderDto } from "dto/HeaderDto.dto";
+import { OpgUploaderDto } from "dto/OpgUploaderDto.dto";
 import { useForm } from "react-hook-form";
 import { requestFunction } from "services/functions";
 
@@ -18,7 +19,7 @@ const OpgUploader = () => {
     isPending: headerPending,
     isError: headerError,
   } = useMutation({
-    mutationKey: ["postUserData", Header_JobId],
+    mutationKey: ["getUserData", Header_JobId],
     mutationFn: (dataInfo: HeaderDto) =>
       requestFunction(Header_JobId, dataInfo),
   });
@@ -28,49 +29,60 @@ const OpgUploader = () => {
     isPending: uploadPending,
     isError: uploadError,
   } = useMutation({
-    mutationKey: ["postUserData", Header_JobId],
-    mutationFn: (dataInfo: HeaderDto) =>
-      requestFunction(Header_JobId, dataInfo),
+    mutationKey: ["submitUserData", OpgUploader_JobId],
+    mutationFn: (dataInfo: OpgUploaderDto) =>
+      requestFunction(OpgUploader_JobId, dataInfo),
   });
 
-  const { register, handleSubmit } = useForm<HeaderDto>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<OpgUploaderDto>({
     mode: "all",
-    resolver: classValidatorResolver(HeaderDto),
+    resolver: classValidatorResolver(OpgUploaderDto),
   });
 
-  const onSubmit = (data: HeaderDto) => {
+  const onSubmit = (data: OpgUploaderDto) => {
     // console.log(data, "test");
     uploadMutate(data);
   };
 
   return (
-    <div className="w-full">
+    <div className="flex flex-col gap-2 w-full">
       <Header
         mutate={headerMutate}
         pending={headerPending}
         error={headerError}
       />
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form
+        className="flex flex-col gap-2 p-2"
+        onSubmit={handleSubmit(onSubmit)}
+      >
         {uploadError && <Toastify getError={uploadError} />}
-
-        <TextInput
-          label={text.opgUpload}
-          type="file"
-          id="1578722574644"
-          {...register("1578722574644")}
-        />
-        <Textarea
-          label={text.description}
-          id="1578722579550"
-          {...register("1578722579550")}
-        />
-
-        <Button
-          type="submit"
-          buttonName={text.submit}
-          isLoading={uploadPending}
-        />
+        <div className="flex items-center gap-2">
+          <TextInput
+            label={text.opgUpload}
+            type="file"
+            isError={!!errors[1578722574644]}
+            id="1578722574644"
+            {...register("1578722574644")}
+          />
+          <Textarea
+            label={text.description}
+            isError={!!errors[1578722579550]}
+            id="1578722579550"
+            {...register("1578722579550")}
+          />
+        </div>
+        <div className="flex justify-end">
+          <Button
+            type="submit"
+            buttonName={text.submit}
+            isLoading={uploadPending}
+          />
+        </div>
       </form>
     </div>
   );

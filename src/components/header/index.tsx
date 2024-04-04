@@ -17,7 +17,11 @@ interface IProps {
 }
 
 const Header: React.FC<IProps> = ({ mutate, pending, error }) => {
-  const { register, handleSubmit } = useForm<HeaderDto>({
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<HeaderDto>({
     mode: "all",
     resolver: classValidatorResolver(HeaderDto),
   });
@@ -31,9 +35,24 @@ const Header: React.FC<IProps> = ({ mutate, pending, error }) => {
     <form className={styles.container} onSubmit={handleSubmit(onSubmit)}>
       {error && <Toastify getError={error} />}
       <div className={styles.content}>
-        <TextInput label={text.rfId} id="6365" {...register("6365")} />
-        <TextInput label={text.familyName} id="4942" {...register("4942")} />
-        <TextInput label={text.nationalCode} id="6018" {...register("6018")} />
+        <TextInput
+          label={text.rfId}
+          isError={!!errors[6365]}
+          id="6365"
+          {...register("6365")}
+        />
+        <TextInput
+          label={text.familyName}
+          isError={!!errors[4942]}
+          id="4942"
+          {...register("4942")}
+        />
+        <TextInput
+          label={text.nationalCode}
+          isError={!!errors[6018]}
+          id="6018"
+          {...register("6018")}
+        />
       </div>
       <RadioButton
         label={text.serviceStatus}
