@@ -11,6 +11,7 @@ import { requestFunction } from "services/functions";
 import { classValidatorResolver } from "@hookform/resolvers/class-validator";
 import { useMutation } from "@tanstack/react-query";
 
+import styles from "./styles.module.scss";
 import { text } from "./text";
 
 const OpgUploader = () => {
@@ -50,19 +51,16 @@ const OpgUploader = () => {
   };
 
   return (
-    <div className="flex flex-col gap-2 w-full">
+    <div className={styles.container}>
       <Header
         mutate={headerMutate}
         pending={headerPending}
         error={headerError}
       />
 
-      <form
-        className="flex flex-col gap-2 p-2"
-        onSubmit={handleSubmit(onSubmit)}
-      >
+      <form className="" onSubmit={handleSubmit(onSubmit)}>
         {uploadError && <Toastify getError={uploadError} />}
-        <div className="flex items-center gap-2">
+        <div className={styles.content}>
           <TextInput
             label={text.opgUpload}
             type="file"
