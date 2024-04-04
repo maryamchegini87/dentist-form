@@ -1,6 +1,6 @@
 import { Button, RadioButton, TextInput } from "components/partials";
 import Toastify from "components/toastify";
-import { HeaderDto } from "dto/Header.dto";
+import { HeaderDto } from "dto/HeaderDto.dto";
 import { serviceStatusOptions } from "models/Header";
 import { useForm } from "react-hook-form";
 
