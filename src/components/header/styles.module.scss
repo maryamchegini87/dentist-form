@@ -1,0 +1,6 @@
+.container {
+  @apply flex flex-col gap-2 bg-white bg-opacity-80 p-2 w-full;
+  .content {
+    @apply flex items-center gap-2;
+  }
+}
