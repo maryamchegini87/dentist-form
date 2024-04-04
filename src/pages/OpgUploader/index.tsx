@@ -37,6 +37,7 @@ const OpgUploader = () => {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<OpgUploaderDto>({
     mode: "all",
@@ -68,6 +69,7 @@ const OpgUploader = () => {
             isError={!!errors[1578722574644]}
             id="1578722574644"
             {...register("1578722574644")}
+            onChange={(e) => setValue("1578722574644", e.target.files)}
           />
           <Textarea
             label={text.description}
