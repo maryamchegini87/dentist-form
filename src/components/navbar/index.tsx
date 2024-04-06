@@ -9,7 +9,7 @@ const Navbar: React.FC = () => {
   const location = useLocation();
 
   return (
-    <>
+    <div className="pb-2">
       {location.pathname !== "/" && (
         <div className={styles.container}>
           <Link to={HOME_ROUTE}>
@@ -20,7 +20,7 @@ const Navbar: React.FC = () => {
           </Link>
         </div>
       )}
-    </>
+    </div>
   );
 };
 
