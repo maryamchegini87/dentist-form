@@ -58,7 +58,7 @@ const OpgUploader = () => {
         error={headerError}
       />
 
-      <form className="" onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit)}>
         {uploadError && <Toastify getError={uploadError} />}
         <div className={styles.content}>
           <TextInput
