@@ -11,6 +11,9 @@
     .body {
       @apply border-2 border-ownGray-200;
     }
+    .buttonDelete {
+      @apply px-4 py-2 flex items-center m-2 rounded-lg bg-ownPurple-500 font-semibold text-sm leading-5 text-center text-white hover:bg-ownRed-400 duration-300;
+    }
   }
 
   .firstHead {

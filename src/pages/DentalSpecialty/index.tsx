@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import Header from "components/header";
 import { Button, CheckBox, RadioButton, TextInput } from "components/partials";
 import Textarea from "components/partials/Textarea";
@@ -23,6 +25,11 @@ import { useMutation } from "@tanstack/react-query";
 import styles from "./styles.module.scss";
 import { text } from "./text";
 
+export interface ITableData {
+  radioGraphyType: string;
+  radioGraphyLocation: string;
+}
+
 const DentalSpecialty = () => {
   const {
     mutate: headerMutate,
@@ -44,19 +51,46 @@ const DentalSpecialty = () => {
       requestFunction(DS_JobId, dataInfo),
   });
 
-  const {
-    register,
-    watch,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<DentalSpecialtyDto>({
-    mode: "all",
-    resolver: classValidatorResolver(DentalSpecialtyDto),
-  });
+  const { register, watch, handleSubmit, setValue } =
+    useForm<DentalSpecialtyDto>({
+      mode: "all",
+      resolver: classValidatorResolver(DentalSpecialtyDto),
+    });
 
   const onSubmit = (data: DentalSpecialtyDto) => {
     // console.log(data, "test");
     submitMutate(data);
+  };
+
+  const [tableData, setTableData] = useState<ITableData[]>([]);
+
+  const radioGraphyType: string | string[] = watch("1560343406066") || "";
+  const radioGraphyLocation: string | string[] = watch("1561376502549") || "";
+
+  const newData = {
+    radioGraphyType,
+    radioGraphyLocation,
+  };
+
+  const onAddDrug = () => {
+    if (newData && Object.values(newData).every((value) => value !== "")) {
+      setTableData((prevState) => [...prevState, newData] as ITableData[]);
+    }
+  };
+
+  const onDeleteData = (index: number) => {
+    setTableData((prevState) => prevState.filter((_, i) => i !== index));
+  };
+
+  const onAccept = () => {
+    const acceptedRadioGraphyType = tableData.map(
+      (data) => data.radioGraphyType
+    );
+    const acceptedRadioGraphyLocation = tableData.map(
+      (data) => data.radioGraphyLocation
+    );
+    setValue("1560343406066", acceptedRadioGraphyType);
+    setValue("1561376502549", acceptedRadioGraphyLocation);
   };
 
   return (
@@ -367,7 +401,13 @@ const DentalSpecialty = () => {
               {...register("1561376502549")}
             />
             <h2 className="font-bold text-sm">{text.q17}</h2>
-            <Table tableHead={["1", "2", "3"]} tableBody={[]} />
+            <Button buttonName={text.save} onClick={onAddDrug} />
+            <Table
+              tableHead={["ردیف", "نوع رادیوگرافی", "محل رادیوگرافی"]}
+              tableData={tableData}
+              onDelete={onDeleteData}
+            />
+            <Button buttonName={text.accept} onClick={onAccept} />
           </div>
           <div className="gap-2 grid grid-cols-1 bg-white bg-opacity-80 p-2 rounded-lg">
             <RadioButton

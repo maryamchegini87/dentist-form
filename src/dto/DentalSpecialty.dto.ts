@@ -166,11 +166,11 @@ export class DentalSpecialtyDto {
   // q14: string;
 
   @IsNotEmpty()
-  "1560343406066": string;
+  "1560343406066": string | string[];
   // q15: string;
 
   @IsNotEmpty()
-  "1561376502549": string;
+  "1561376502549": string | string[];
   // q16: string;
 
   @IsNotEmpty()

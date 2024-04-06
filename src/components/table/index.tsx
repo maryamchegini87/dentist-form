@@ -1,13 +1,18 @@
 import React from "react";
 
+import { ITableData } from "pages/DentalSpecialty";
+
 import styles from "./styles.module.scss";
+import { text } from "./text";
 
 interface TableProps {
   tableHead: string[];
-  tableBody: Record<string, string | number>[];
+  tableData: ITableData[];
+  onDelete: (index: number) => void;
 }
 
-const Table: React.FC<TableProps> = ({ tableHead, tableBody }) => {
+const Table: React.FC<TableProps> = ({ tableHead, tableData, onDelete }) => {
+  console.log(tableData);
   return (
     <div className={styles.container}>
       <table className={styles.content}>
@@ -27,14 +32,21 @@ const Table: React.FC<TableProps> = ({ tableHead, tableBody }) => {
           </tr>
         </thead>
         <tbody>
-          {tableBody.map((data, index) => (
+          {tableData.map((data, index) => (
             <tr key={index}>
-              <td className={styles.body}>{index + 1}</td>
-              {Object.values(data).map((value, index) => (
-                <td key={index} className={styles.body}>
-                  {value}
-                </td>
-              ))}
+              <td scope="row" className={styles.body}>
+                {index + 1}
+              </td>
+              <td className={styles.body}>{data.radioGraphyType}</td>
+              <td className={styles.body}>{data.radioGraphyLocation}</td>
+              <td className={styles.body}>
+                <button
+                  className={styles.buttonDelete}
+                  onClick={() => onDelete(index)}
+                >
+                  {text.delete}
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>
