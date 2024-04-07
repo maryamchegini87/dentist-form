@@ -1,7 +1,7 @@
 .content {
   @apply flex flex-col md:items-center justify-center gap-2;
   .field {
-    @apply flex gap-2 items-center justify-center px-8 py-3 rounded-lg bg-ownPurple-500 font-semibold text-sm leading-5 text-center text-white hover:bg-ownPurple-700 duration-300;
+    @apply flex w-full gap-2 items-center justify-center px-8 py-3 rounded-lg bg-ownPurple-500 font-semibold text-sm leading-5 text-center text-white hover:bg-ownPurple-700 duration-300;
   }
   .disabled {
     @apply opacity-10;

@@ -1,21 +1,15 @@
-import {
-  ButtonHTMLAttributes,
-  ReactNode,
-  useState,
-} from 'react';
+import { ButtonHTMLAttributes, ReactNode, useState } from "react";
 
-import {
-  EducationalContentIcon,
-  GuideIcon,
-} from 'assets/SVG';
-import classNames from 'classnames';
-import Modal from 'components/modal';
+import { EducationalContentIcon, GuideIcon } from "assets/SVG";
+import classNames from "classnames";
+import Modal from "components/modal";
 
-import styles from './styles.module.scss';
-import { text } from './text';
+import styles from "./styles.module.scss";
+import { text } from "./text";
 
 interface IProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   buttonName: string;
+  contentClassName?: string;
   fieldClassName?: string;
   isLoading?: boolean;
   guideContent?: ReactNode;
@@ -24,6 +18,7 @@ interface IProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export const Button: React.FC<IProps> = ({
   buttonName,
+  contentClassName,
   fieldClassName,
   isLoading,
   guideContent,
@@ -35,7 +30,7 @@ export const Button: React.FC<IProps> = ({
     useState(false);
 
   return (
-    <div className={styles.content}>
+    <div className={classNames(styles.content, contentClassName)}>
       <button
         className={classNames(styles.field, fieldClassName, {
           [`disabled`]: isLoading,

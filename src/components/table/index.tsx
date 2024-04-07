@@ -8,7 +8,7 @@ import { text } from "./text";
 interface TableProps {
   tableHead: string[];
   tableData: ITableData[];
-  onDelete: (index: number) => void;
+  onDelete?: (index: number) => void;
 }
 
 const Table: React.FC<TableProps> = ({ tableHead, tableData, onDelete }) => {
@@ -39,14 +39,16 @@ const Table: React.FC<TableProps> = ({ tableHead, tableData, onDelete }) => {
               </td>
               <td className={styles.body}>{data.radioGraphyType}</td>
               <td className={styles.body}>{data.radioGraphyLocation}</td>
-              <td className={styles.body}>
-                <button
-                  className={styles.buttonDelete}
-                  onClick={() => onDelete(index)}
-                >
-                  {text.delete}
-                </button>
-              </td>
+              {onDelete && (
+                <td className={styles.body}>
+                  <button
+                    className={styles.buttonDelete}
+                    onClick={() => onDelete(index)}
+                  >
+                    {text.delete}
+                  </button>
+                </td>
+              )}
             </tr>
           ))}
         </tbody>
