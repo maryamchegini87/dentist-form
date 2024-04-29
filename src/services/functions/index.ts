@@ -30,11 +30,16 @@ export const requestFn = async (
 
 export const requestFunction = async (
   jobId?: number,
-  dataInfo?: object | FormData
+  dataInfo?: object | FormData,
+  blobInfo?: object
 ) => {
   const token = localStorage.getItem("token");
-  const detail = dataInfo ? bToA(dataInfo) : bToA({});
   const formData = new FormData();
+  for (const key in blobInfo) {
+    dataInfo ? [key] : "blob";
+    formData.append(key, blobInfo[key]);
+  }
+  const detail = dataInfo ? bToA(dataInfo) : bToA({});
   formData.append("detail", detail);
   formData.append("jobId", `${jobId}`);
   formData.append("token", `${token}`);
