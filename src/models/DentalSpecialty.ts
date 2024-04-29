@@ -89,3 +89,10 @@ export const prosthesisStatus = [
     value: "1543840652822",
   },
 ];
+
+export const tableHeaderItem = [
+  "ردیف",
+  "نوع رادیوگرافی",
+  "محل رادیوگرافی",
+  "حذف",
+];

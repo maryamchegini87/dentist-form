@@ -1,28 +1,37 @@
 .container {
   @apply justify-center border-2 col-span-1 bg-white my-2 p-2 rounded-lg overflow-x-auto;
+
   .content {
     @apply md:flex-col xs:flex-col mb-4 border w-full min-w-max overflow-scroll text-center table-auto;
+
     .head {
       @apply bg-ownPurple-500 rounded-lg text-sm text-white;
+
       .headContent {
         @apply border-2 border-white p-2;
       }
     }
+
     .body {
       @apply border-2 border-ownGray-200;
     }
+
     .buttonDelete {
-      @apply px-4 py-2 flex items-center m-2 rounded-lg bg-ownPurple-500 font-semibold text-sm leading-5 text-center text-white hover:bg-ownRed-400 duration-300;
+      @apply px-4 py-2 m-2 rounded-lg bg-ownPurple-500 font-semibold text-sm leading-5 text-white hover:bg-ownRed-400 duration-300;
     }
   }
 
   .firstHead {
-    border-top-right-radius: 0.5rem; /* Adjust as needed */
-    border-bottom-right-radius: 0.5rem; /* Adjust as needed */
+    border-top-right-radius: 0.5rem;
+    /* Adjust as needed */
+    border-bottom-right-radius: 0.5rem;
+    /* Adjust as needed */
   }
 
   .lastHead {
-    border-top-left-radius: 0.5rem; /* Adjust as needed */
-    border-bottom-left-radius: 0.5rem; /* Adjust as needed */
+    border-top-left-radius: 0.5rem;
+    /* Adjust as needed */
+    border-bottom-left-radius: 0.5rem;
+    /* Adjust as needed */
   }
 }
