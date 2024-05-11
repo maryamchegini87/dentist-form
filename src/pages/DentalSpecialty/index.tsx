@@ -1,13 +1,21 @@
-import { useState } from "react";
+import { useState } from 'react';
 
-import Header from "components/header";
-import { Button, CheckBox, RadioButton, TextInput } from "components/partials";
-import Textarea from "components/partials/Textarea";
-import Table from "components/table";
-import Toastify from "components/toastify";
-import { DS_JobId, Header_JobId } from "constants/services";
-import { DentalSpecialtyDto } from "dto/DentalSpecialty.dto";
-import { HeaderDto } from "dto/HeaderDto.dto";
+import Header from 'components/header';
+import {
+  Button,
+  CheckBox,
+  RadioButton,
+  TextInput,
+} from 'components/partials';
+import Textarea from 'components/partials/Textarea';
+import Table from 'components/table';
+import Toastify from 'components/toastify';
+import {
+  DS_JobId,
+  Header_JobId,
+} from 'constants/services';
+import { DentalSpecialtyDto } from 'dto/DentalSpecialty.dto';
+import { HeaderDto } from 'dto/HeaderDto.dto';
 import {
   prosthesisStatus,
   radioGraphyOptions,
@@ -15,15 +23,16 @@ import {
   radioOneToEight,
   radioStatus,
   radioYesOrNo,
-} from "models/DentalSpecialty";
-import { useForm } from "react-hook-form";
-import { requestFunction } from "services/functions";
+  tableHeaderItem,
+} from 'models/DentalSpecialty';
+import { useForm } from 'react-hook-form';
+import { requestFunction } from 'services/functions';
 
-import { classValidatorResolver } from "@hookform/resolvers/class-validator";
-import { useMutation } from "@tanstack/react-query";
+import { classValidatorResolver } from '@hookform/resolvers/class-validator';
+import { useMutation } from '@tanstack/react-query';
 
-import styles from "./styles.module.scss";
-import { text } from "./text";
+import styles from './styles.module.scss';
+import { text } from './text';
 
 export interface ITableData {
   radioGraphyType: string;
@@ -403,7 +412,7 @@ const DentalSpecialty = () => {
             <h2 className="font-bold text-sm">{text.q17}</h2>
             <Button buttonName={text.save} onClick={onAddDrug} />
             <Table
-              tableHead={["ردیف", "نوع رادیوگرافی", "محل رادیوگرافی"]}
+              tableHead={tableHeaderItem}
               tableData={tableData}
               onDelete={onDeleteData}
             />
@@ -428,13 +437,13 @@ const DentalSpecialty = () => {
               {...register("1560343507660")}
             />
           </div>
-        </div>
-        <div className="flex justify-end">
-          <Button
-            type="submit"
-            buttonName={text.submit}
-            isLoading={submitPending}
-          />
+          <div className="flex justify-end">
+            <Button
+              type="submit"
+              buttonName={text.submit}
+              isLoading={submitPending}
+            />
+          </div>
         </div>
       </form>
     </div>
