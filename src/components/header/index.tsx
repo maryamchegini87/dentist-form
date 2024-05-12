@@ -20,7 +20,7 @@ interface IProps {
   mutate: UseMutateFunction<unknown, Error, HeaderDto, unknown>;
   pending: boolean;
   error: boolean;
-  getDataUser?: () => void;
+  getDataUser?: (dataInfo: object) => void;
 }
 
 const Header: React.FC<IProps> = ({ mutate, pending, getDataUser }) => {
@@ -122,7 +122,7 @@ const Header: React.FC<IProps> = ({ mutate, pending, getDataUser }) => {
                       <tr
                         key={index}
                         className="text-center"
-                        // onClick={() => getDataUser(data["id"])}
+                        onClick={() => getDataUser()}
                       >
                         <td className="border-2 border-ownGray-200">
                           {index + 1}

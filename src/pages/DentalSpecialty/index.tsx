@@ -5,7 +5,7 @@ import { Button, CheckBox, RadioButton, TextInput } from "components/partials";
 import Textarea from "components/partials/Textarea";
 import Table from "components/table";
 import Toastify from "components/toastify";
-import { DS_JobId, Header_JobId } from "constants/services";
+import { DS_JobId, Get_By_Id_JobId, Header_JobId } from "constants/services";
 import { DentalSpecialtyDto } from "dto/DentalSpecialty.dto";
 import { HeaderDto } from "dto/HeaderDto.dto";
 import {
@@ -96,11 +96,11 @@ const DentalSpecialty = () => {
 
   // get data with nationalCode
 
-  // const { mutate: GetDataMutate } = useMutation({
-  //   mutationKey: ["postTableData", Get_By_Id_JobId],
-  //   mutationFn: (dataInfo: object) =>
-  //     requestFunction(Get_By_Id_JobId, dataInfo),
-  // });
+  const { mutate: GetDataMutate } = useMutation({
+    mutationKey: ["postTableData", Get_By_Id_JobId],
+    mutationFn: (dataInfo: object) =>
+      requestFunction(Get_By_Id_JobId, dataInfo),
+  });
 
   return (
     <div className={styles.container}>
@@ -108,7 +108,7 @@ const DentalSpecialty = () => {
         mutate={headerMutate}
         pending={headerPending}
         error={headerError}
-        // getDataUser={() => GetDataMutate (dataInfo)}
+        getDataUser={() => GetDataMutate}
       />
 
       <form onSubmit={handleSubmit(onSubmit)}>
