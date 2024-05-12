@@ -1,21 +1,13 @@
-import { useState } from 'react';
+import { useState } from "react";
 
-import Header from 'components/header';
-import {
-  Button,
-  CheckBox,
-  RadioButton,
-  TextInput,
-} from 'components/partials';
-import Textarea from 'components/partials/Textarea';
-import Table from 'components/table';
-import Toastify from 'components/toastify';
-import {
-  DS_JobId,
-  Header_JobId,
-} from 'constants/services';
-import { DentalSpecialtyDto } from 'dto/DentalSpecialty.dto';
-import { HeaderDto } from 'dto/HeaderDto.dto';
+import Header from "components/header";
+import { Button, CheckBox, RadioButton, TextInput } from "components/partials";
+import Textarea from "components/partials/Textarea";
+import Table from "components/table";
+import Toastify from "components/toastify";
+import { DS_JobId, Header_JobId } from "constants/services";
+import { DentalSpecialtyDto } from "dto/DentalSpecialty.dto";
+import { HeaderDto } from "dto/HeaderDto.dto";
 import {
   prosthesisStatus,
   radioGraphyOptions,
@@ -24,15 +16,15 @@ import {
   radioStatus,
   radioYesOrNo,
   tableHeaderItem,
-} from 'models/DentalSpecialty';
-import { useForm } from 'react-hook-form';
-import { requestFunction } from 'services/functions';
+} from "models/DentalSpecialty";
+import { useForm } from "react-hook-form";
+import { requestFunction } from "services/functions";
 
-import { classValidatorResolver } from '@hookform/resolvers/class-validator';
-import { useMutation } from '@tanstack/react-query';
+import { classValidatorResolver } from "@hookform/resolvers/class-validator";
+import { useMutation } from "@tanstack/react-query";
 
-import styles from './styles.module.scss';
-import { text } from './text';
+import styles from "./styles.module.scss";
+import { text } from "./text";
 
 export interface ITableData {
   radioGraphyType: string;
@@ -102,18 +94,27 @@ const DentalSpecialty = () => {
     setValue("1561376502549", acceptedRadioGraphyLocation);
   };
 
+  // get data with nationalCode
+
+  // const { mutate: GetDataMutate } = useMutation({
+  //   mutationKey: ["postTableData", Get_By_Id_JobId],
+  //   mutationFn: (dataInfo: object) =>
+  //     requestFunction(Get_By_Id_JobId, dataInfo),
+  // });
+
   return (
     <div className={styles.container}>
       <Header
         mutate={headerMutate}
         pending={headerPending}
         error={headerError}
+        // getDataUser={() => GetDataMutate (dataInfo)}
       />
 
       <form onSubmit={handleSubmit(onSubmit)}>
         {submitError && <Toastify getError={submitError} />}
         <div className={styles.content}>
-          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <div className="flex flex-col gap-2">
               <RadioButton
                 label={text.q1}
@@ -168,7 +169,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q5h}</h2>
-          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -195,7 +196,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q6h}</h2>
-          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -222,7 +223,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q7h}</h2>
-          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -249,7 +250,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q8h}</h2>
-          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -276,7 +277,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q9h}</h2>
-          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -303,7 +304,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q10h}</h2>
-          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -330,7 +331,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q11h}</h2>
-          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -357,7 +358,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q12h}</h2>
-          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -383,7 +384,7 @@ const DentalSpecialty = () => {
               {...register("1561375190873")}
             />
           </div>
-          <div className="gap-2 grid grid-cols-1 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-1 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <RadioButton
               label={text.q13}
               options={prosthesisStatus}
@@ -397,7 +398,7 @@ const DentalSpecialty = () => {
               {...register("1544505340930")}
             />
           </div>
-          <div className="gap-2 grid grid-cols-1 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-1 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <RadioButton
               label={text.q15}
               options={radioGraphyOptions}
@@ -409,7 +410,7 @@ const DentalSpecialty = () => {
               id="1561376502549"
               {...register("1561376502549")}
             />
-            <h2 className="font-bold text-sm">{text.q17}</h2>
+            <h2 className="text-sm font-bold">{text.q17}</h2>
             <Button buttonName={text.save} onClick={onAddDrug} />
             <Table
               tableHead={tableHeaderItem}
@@ -418,7 +419,7 @@ const DentalSpecialty = () => {
             />
             <Button buttonName={text.accept} onClick={onAccept} />
           </div>
-          <div className="gap-2 grid grid-cols-1 bg-white bg-opacity-80 p-2 rounded-lg">
+          <div className="grid grid-cols-1 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
             <RadioButton
               label={text.q18}
               options={radioStatus}

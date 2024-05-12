@@ -46,7 +46,7 @@ export const DateInput = <T extends FieldValues>({
                   <input
                     id={id}
                     placeholder="روز/ ماه/ سال"
-                    className={classNames(styles.dateField , fieldClassName , {
+                    className={classNames(styles.dateField, fieldClassName, {
                       [styles.fieldError]: isError,
                     })}
                   />
