@@ -15,13 +15,13 @@ import { text } from "./text";
 const ReportsDashboard = () => {
   const {
     mutate: searchMutate,
-    data: tableData,
+    // data: tableData,
     isPending: searchPending,
     isError: searchError,
   } = useMutation({
     mutationKey: ["searchUserData", RD_JobId],
     mutationFn: (dataInfo: ReportsDashboardDto) =>
-      requestFunction(RD_JobId, dataInfo),
+      requestFunction({ jobId: RD_JobId, dataInfo }),
   });
 
   const {
