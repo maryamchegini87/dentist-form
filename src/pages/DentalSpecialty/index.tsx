@@ -4,8 +4,7 @@ import Header from "components/header";
 import { Button, CheckBox, RadioButton, TextInput } from "components/partials";
 import Textarea from "components/partials/Textarea";
 import Table from "components/table";
-import Toastify from "components/toastify";
-import { DS_JobId, Get_By_Id_JobId, Header_JobId } from "constants/services";
+import { Header_JobId } from "constants/services";
 import { DentalSpecialtyDto } from "dto/DentalSpecialty.dto";
 import { HeaderDto } from "dto/HeaderDto.dto";
 import {
@@ -43,26 +42,25 @@ const DentalSpecialty = () => {
       requestFunction({ jobId: Header_JobId, dataInfo }),
   });
 
-  const {
-    mutate: submitMutate,
-    isPending: submitPending,
-    isError: submitError,
-  } = useMutation({
-    mutationKey: ["submitUserData", DS_JobId],
-    mutationFn: (dataInfo: DentalSpecialtyDto) =>
-      requestFunction({ jobId: DS_JobId, dataInfo }),
+  // const {
+  //   mutate: submitMutate,
+  //   isPending: submitPending,
+  //   isError: submitError,
+  // } = useMutation({
+  //   mutationKey: ["submitUserData", DS_JobId],
+  //   mutationFn: (dataInfo: DentalSpecialtyDto) =>
+  //     requestFunction({ jobId: DS_JobId, dataInfo }),
+  // });
+
+  const { register, watch, setValue } = useForm<DentalSpecialtyDto>({
+    mode: "all",
+    resolver: classValidatorResolver(DentalSpecialtyDto),
   });
 
-  const { register, watch, handleSubmit, setValue } =
-    useForm<DentalSpecialtyDto>({
-      mode: "all",
-      resolver: classValidatorResolver(DentalSpecialtyDto),
-    });
-
-  const onSubmit = (data: DentalSpecialtyDto) => {
-    // console.log(data, "test");
-    submitMutate(data);
-  };
+  // const onSubmit = (data: DentalSpecialtyDto) => {
+  //   // console.log(data, "test");
+  //   submitMutate(data);
+  // };
 
   const [tableData, setTableData] = useState<ITableData[]>([]);
 
@@ -97,11 +95,11 @@ const DentalSpecialty = () => {
 
   // get data with nationalCode
 
-  const { mutate: GetDataMutate } = useMutation({
-    mutationKey: ["postTableData", Get_By_Id_JobId],
-    mutationFn: (dataInfo: object) =>
-      requestFunction({ jobId: Get_By_Id_JobId, dataInfo }),
-  });
+  // const { mutate: GetDataMutate } = useMutation({
+  //   mutationKey: ["postTableData", Get_By_Id_JobId],
+  //   mutationFn: (dataInfo: object) =>
+  //     requestFunction({ jobId: Get_By_Id_JobId, dataInfo }),
+  // });
 
   return (
     <div className={styles.container}>
@@ -109,11 +107,11 @@ const DentalSpecialty = () => {
         mutate={headerMutate}
         pending={headerPending}
         error={headerError}
-        getDataUser={() => GetDataMutate}
+        // getDataUser={() => GetDataMutate}
       />
 
-      <form onSubmit={handleSubmit(onSubmit)}>
-        {submitError && <Toastify getError={submitError} />}
+      <form>
+        {/* {submitError && <Toastify id={7} getError={submitError} />} */}
         <div className={styles.content}>
           <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
             <div className="flex flex-col gap-2">
@@ -412,13 +410,13 @@ const DentalSpecialty = () => {
               {...register("1561376502549")}
             />
             <h2 className="font-bold text-sm">{text.q17}</h2>
-            <Button buttonName={text.save} onClick={onAddDrug} />
+            <Button type="button" buttonName={text.save} onClick={onAddDrug} />
             <Table
               tableHead={tableHeaderItem}
               tableData={tableData}
               onDelete={onDeleteData}
             />
-            <Button buttonName={text.accept} onClick={onAccept} />
+            <Button type="button" buttonName={text.accept} onClick={onAccept} />
           </div>
           <div className="gap-2 grid grid-cols-1 bg-white bg-opacity-80 p-2 rounded-lg">
             <RadioButton
@@ -439,13 +437,13 @@ const DentalSpecialty = () => {
               {...register("1560343507660")}
             />
           </div>
-          <div className="flex justify-end">
+          {/* <div className="flex justify-end">
             <Button
               type="submit"
               buttonName={text.submit}
               isLoading={submitPending}
             />
-          </div>
+          </div> */}
         </div>
       </form>
     </div>

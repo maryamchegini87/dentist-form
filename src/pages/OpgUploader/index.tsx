@@ -1,8 +1,7 @@
 import Header from "components/header";
-import { Button, TextInput } from "components/partials";
+import { TextInput } from "components/partials";
 import Textarea from "components/partials/Textarea";
-import Toastify from "components/toastify";
-import { Header_JobId, OpgUploader_JobId } from "constants/services";
+import { Header_JobId } from "constants/services";
 import { HeaderDto } from "dto/HeaderDto.dto";
 import { OpgUploaderDto } from "dto/OpgUploaderDto.dto";
 import { useForm } from "react-hook-form";
@@ -22,22 +21,22 @@ const OpgUploader = () => {
   } = useMutation({
     mutationKey: ["getUserData", Header_JobId],
     mutationFn: (dataInfo: HeaderDto) =>
-      requestFunction(Header_JobId, dataInfo),
+      requestFunction({ jobId: Header_JobId, dataInfo }),
   });
 
-  const {
-    mutate: uploadMutate,
-    isPending: uploadPending,
-    isError: uploadError,
-  } = useMutation({
-    mutationKey: ["submitUserData", OpgUploader_JobId],
-    mutationFn: (dataInfo: OpgUploaderDto) =>
-      requestFunction(OpgUploader_JobId, dataInfo),
-  });
+  // const {
+  //   mutate: uploadMutate,
+  //   isPending: uploadPending,
+  //   isError: uploadError,
+  // } = useMutation({
+  //   mutationKey: ["submitUserData", OpgUploader_JobId],
+  //   mutationFn: (dataInfo: OpgUploaderDto) =>
+  //     requestFunction({ jobId: OpgUploader_JobId, dataInfo }),
+  // });
 
   const {
     register,
-    handleSubmit,
+    // handleSubmit,
     setValue,
     formState: { errors },
   } = useForm<OpgUploaderDto>({
@@ -53,10 +52,10 @@ const OpgUploader = () => {
   //     requestFunction(Get_By_Id_JobId, dataInfo),
   // });
 
-  const onSubmit = (data: OpgUploaderDto) => {
-    // console.log(data, "test");
-    uploadMutate(data);
-  };
+  // const onSubmit = (data: OpgUploaderDto) => {
+  //   // console.log(data, "test");
+  //   uploadMutate(data);
+  // };
 
   return (
     <div className={styles.container}>
@@ -66,8 +65,8 @@ const OpgUploader = () => {
         error={headerError}
         // getDataUser={() => GetDataMutate (dataInfo)}
       />
-      <form onSubmit={handleSubmit(onSubmit)}>
-        {uploadError && <Toastify getError={uploadError} />}
+      <form>
+        {/* {uploadError && <Toastify id={8} getError={uploadError} />}  */}
         <div className={styles.content}>
           <TextInput
             label={text.opgUpload}
@@ -83,13 +82,13 @@ const OpgUploader = () => {
             id="1578722579550"
             {...register("1578722579550")}
           />
-          <div className="flex justify-end">
+          {/* <div className="flex justify-end">
             <Button
               type="submit"
               buttonName={text.submit}
               isLoading={uploadPending}
             />
-          </div>
+          </div> */}
         </div>
       </form>
     </div>
