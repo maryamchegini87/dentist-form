@@ -6,6 +6,9 @@ export const GWT =
 // Authentication
 
 export const AUTH_JobId = 26;
+export const Show_Header_Table_JobId = 0;
+export const Show_RFID_JobId = 0;
+export const Get_By_Id_JobId = 0;
 
 // Dentistry
 export const Header_JobId = 0;
