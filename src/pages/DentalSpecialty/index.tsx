@@ -32,14 +32,15 @@ export interface ITableData {
 }
 
 const DentalSpecialty = () => {
+  // Get Header data from server
   const {
     mutate: headerMutate,
     isPending: headerPending,
     isError: headerError,
   } = useMutation({
-    mutationKey: ["getUserData", Header_JobId],
+    mutationKey: ["postUserData", Header_JobId],
     mutationFn: (dataInfo: HeaderDto) =>
-      requestFunction(Header_JobId, dataInfo),
+      requestFunction({ jobId: Header_JobId, dataInfo }),
   });
 
   const {
@@ -49,7 +50,7 @@ const DentalSpecialty = () => {
   } = useMutation({
     mutationKey: ["submitUserData", DS_JobId],
     mutationFn: (dataInfo: DentalSpecialtyDto) =>
-      requestFunction(DS_JobId, dataInfo),
+      requestFunction({ jobId: DS_JobId, dataInfo }),
   });
 
   const { register, watch, handleSubmit, setValue } =
@@ -99,7 +100,7 @@ const DentalSpecialty = () => {
   const { mutate: GetDataMutate } = useMutation({
     mutationKey: ["postTableData", Get_By_Id_JobId],
     mutationFn: (dataInfo: object) =>
-      requestFunction(Get_By_Id_JobId, dataInfo),
+      requestFunction({ jobId: Get_By_Id_JobId, dataInfo }),
   });
 
   return (
@@ -114,7 +115,7 @@ const DentalSpecialty = () => {
       <form onSubmit={handleSubmit(onSubmit)}>
         {submitError && <Toastify getError={submitError} />}
         <div className={styles.content}>
-          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
             <div className="flex flex-col gap-2">
               <RadioButton
                 label={text.q1}
@@ -169,7 +170,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q5h}</h2>
-          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -196,7 +197,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q6h}</h2>
-          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -223,7 +224,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q7h}</h2>
-          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -250,7 +251,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q8h}</h2>
-          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -277,7 +278,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q9h}</h2>
-          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -304,7 +305,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q10h}</h2>
-          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -331,7 +332,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q11h}</h2>
-          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -358,7 +359,7 @@ const DentalSpecialty = () => {
             />
           </div>
           <h2 className="font-bold">{text.q12h}</h2>
-          <div className="grid grid-cols-4 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-4 bg-white bg-opacity-80 p-2 rounded-lg">
             <CheckBox
               label={text.sq1}
               options={radioOneToEight}
@@ -384,7 +385,7 @@ const DentalSpecialty = () => {
               {...register("1561375190873")}
             />
           </div>
-          <div className="grid grid-cols-1 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-1 bg-white bg-opacity-80 p-2 rounded-lg">
             <RadioButton
               label={text.q13}
               options={prosthesisStatus}
@@ -398,7 +399,7 @@ const DentalSpecialty = () => {
               {...register("1544505340930")}
             />
           </div>
-          <div className="grid grid-cols-1 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-1 bg-white bg-opacity-80 p-2 rounded-lg">
             <RadioButton
               label={text.q15}
               options={radioGraphyOptions}
@@ -410,7 +411,7 @@ const DentalSpecialty = () => {
               id="1561376502549"
               {...register("1561376502549")}
             />
-            <h2 className="text-sm font-bold">{text.q17}</h2>
+            <h2 className="font-bold text-sm">{text.q17}</h2>
             <Button buttonName={text.save} onClick={onAddDrug} />
             <Table
               tableHead={tableHeaderItem}
@@ -419,7 +420,7 @@ const DentalSpecialty = () => {
             />
             <Button buttonName={text.accept} onClick={onAccept} />
           </div>
-          <div className="grid grid-cols-1 gap-2 rounded-lg bg-white bg-opacity-80 p-2">
+          <div className="gap-2 grid grid-cols-1 bg-white bg-opacity-80 p-2 rounded-lg">
             <RadioButton
               label={text.q18}
               options={radioStatus}
