@@ -1,8 +1,10 @@
 import { DateInput } from "components/dateInput";
 import { Button, TextInput } from "components/partials";
+import Table from "components/table";
 import Toastify from "components/toastify";
 import { RD_JobId } from "constants/services";
 import { ReportsDashboardDto } from "dto/ReportsDashboardDto.dto";
+import { tableDashboardItem } from "models/DentalSpecialty";
 import { useForm } from "react-hook-form";
 import { requestFunction } from "services/functions";
 
@@ -15,7 +17,7 @@ import { text } from "./text";
 const ReportsDashboard = () => {
   const {
     mutate: searchMutate,
-    // data: tableData,
+    data: tableData,
     isPending: searchPending,
     isError: searchError,
   } = useMutation({
@@ -42,7 +44,7 @@ const ReportsDashboard = () => {
   return (
     <div className={styles.container}>
       <form onSubmit={handleSubmit(onSubmit)}>
-        {searchError && <Toastify getError={searchError} />}
+        {searchError && <Toastify id={6} getError={searchError} />}
         <div className={styles.content}>
           <DateInput
             label={text.fromDate}
@@ -70,18 +72,7 @@ const ReportsDashboard = () => {
           />
         </div>
       </form>
-      {/* <Table
-        tableHead={[
-          "ردیف",
-          "نام و نام خانوادگی",
-          "کد ملی",
-          "جنسیت",
-          "تاریخ پذیرش",
-          "وضعیت معاینه دندان",
-          "وضعیت عکس دندان",
-        ]}
-        tableData={tableData}
-      /> */}
+      <Table tableHead={tableDashboardItem} tableData={tableData} />
     </div>
   );
 };

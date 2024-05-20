@@ -32,7 +32,7 @@ const Table: React.FC<TableProps> = ({ tableHead, tableData, onDelete }) => {
           </tr>
         </thead>
         <tbody>
-          {tableData.map((data, index) => (
+          {tableData?.map((data, index) => (
             <tr key={index}>
               <td scope="row" className={styles.body}>
                 {index + 1}

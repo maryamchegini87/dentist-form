@@ -1,3 +1,4 @@
+// Import necessary dependencies and components
 import { useEffect, useState } from "react";
 
 import Modal from "components/modal";
@@ -20,56 +21,67 @@ interface IProps {
   mutate: UseMutateFunction<unknown, Error, HeaderDto, unknown>;
   pending: boolean;
   error: boolean;
-  getDataUser?: (dataInfo: object) => void;
+  getUserData?: () => void;
 }
 
-const Header: React.FC<IProps> = ({ mutate, pending, getDataUser }) => {
-  const [page, setPage] = useState(1);
+interface ITableData {
+  fn: string; //full name
+  "6620": string; // national code
+  "4946": string; // gender
+  "4944": string; // date of birth
+  status: string; // status
+  id_: number;
+}
+
+const Header: React.FC<IProps> = ({ mutate, pending }) => {
   const [isShow, setIsShow] = useState(false);
-  const [dataHeader, setDataHeader] = useState([]);
+  const [userTableData, setUserTableData] = useState<ITableData[]>([]);
   const { register, handleSubmit } = useForm<HeaderDto>({
     mode: "all",
     resolver: classValidatorResolver(HeaderDto),
   });
+  const pageSize = +5;
+  const [page, setPage] = useState(1);
+  const limit = pageSize;
+  const offset = pageSize * (page - 1);
 
-  // show listTable in modal
   const {
-    data: userDataHeader,
-    isLoading,
-    isFetching,
-    isError: getError,
+    data: tableData,
     isSuccess: tableDataSuccess,
+    isLoading: tableDataLoading,
+    isError: tableDataError,
+    isFetching,
   } = useQuery({
-    queryKey: ["getHeader", Show_Header_Table_JobId],
-    queryFn: () => requestFunction(Show_Header_Table_JobId),
+    queryKey: ["userData", Show_Header_Table_JobId, { page, pageSize }],
+    queryFn: () =>
+      requestFunction({
+        jobId: Show_Header_Table_JobId,
+        dataInfo: { offset, limit },
+        page: page,
+        pageSize: pageSize,
+      }),
   });
 
   useEffect(() => {
     if (
       tableDataSuccess &&
-      userDataHeader &&
-      !userDataHeader.error &&
-      userDataHeader.data !== (undefined || null)
+      tableData &&
+      !tableData.error &&
+      tableData.data !== undefined
     ) {
-      {
-        const newData = userDataHeader.data;
-        console.log(newData);
-        setDataHeader(newData);
-      }
+      const newData = tableData.data;
+      setUserTableData(newData);
     }
-  }, [dataHeader, tableDataSuccess]);
+  }, [tableData, tableDataSuccess]);
 
-  const pageSize = +3;
-  // const limit = pageSize;
-  // const offset = pageSize * (page - 1);
-
+  // Handle form submission
   const onSubmit = (data: HeaderDto) => {
     mutate(data);
   };
 
   return (
     <form className={styles.container} onSubmit={handleSubmit(onSubmit)}>
-      {getError && <Toastify getError={getError} />}
+      {tableDataError && <Toastify id={2} getError={tableDataError} />}
       <div className={styles.content}>
         <TextInput label={text.rfId} id="6365" {...register("6365")} />
         <TextInput label={text.familyName} id="4942" {...register("4942")} />
@@ -89,96 +101,78 @@ const Header: React.FC<IProps> = ({ mutate, pending, getDataUser }) => {
         onClick={() => setIsShow(true)}
       />
       {isShow && (
-        <>
-          <Modal isOpen onClose={() => setIsShow(false)} className="w-2/3">
-            <div className="relative col-span-1 my-2 justify-center overflow-x-auto rounded-lg border-2 bg-white p-2">
-              <table className="b-ownGray-200 mb-4 w-full min-w-max table-auto overflow-scroll border xs:flex-col md:flex-col">
-                <thead className="rounded-lg bg-ownPurple-500 text-sm text-white">
-                  <tr className="table-row">
-                    <th
-                      scope="col"
-                      className="rounded-tr-lg border-2 border-white p-2"
-                    >
-                      {text.row}
-                    </th>
-                    <th className="border-2 border-white p-2">
-                      {text.familyName}
-                    </th>
-                    <th className="border-2 border-white p-2">
-                      {text.nationalCode}
-                    </th>
-                    <th className="border-2 border-white p-2">{text.gender}</th>
-                    <th className="border-2 border-white p-2">
-                      {text.dateBirthday}
-                    </th>
-                    <th className="border-2 border-white p-2">
-                      {text.medicalStatus}
-                    </th>
+        <Modal isOpen onClose={() => setIsShow(false)} className="w-2/3">
+          <div className={styles.tableContent}>
+            <table className={styles.table}>
+              <thead className={styles.tableHead}>
+                <tr className="table-row">
+                  <th className={styles.firstTableHeadItem}>{text.row}</th>
+                  <th className={styles.centerTableHeadItem}>
+                    {text.fullName}
+                  </th>
+                  <th className={styles.centerTableHeadItem}>
+                    {text.nationalCode}
+                  </th>
+                  <th className={styles.centerTableHeadItem}>{text.gender}</th>
+                  <th className={styles.centerTableHeadItem}>
+                    {text.dateBirthday}
+                  </th>
+                  <th className={styles.lastTableHeadItem}>
+                    {text.medicalStatus}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {userTableData?.map((row, index) => (
+                  <tr
+                    key={index}
+                    className={styles.tableRowBody}
+                    // onClick={testMutate}
+                  >
+                    <td scope="row" className={styles.tableBodyItem}>
+                      {page * 5 - 5 + index + 1}
+                    </td>
+                    <td className={styles.tableBodyItem}>{row["fn"]}</td>
+                    <td className={styles.tableBodyItem}>{row["6620"]}</td>
+                    <td className={styles.tableBodyItem}>{row["4946"]}</td>
+                    <td className={styles.tableBodyItem}>{row["4944"]}</td>
+                    <td className={styles.tableBodyItem}>{row["status"]}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {dataHeader &&
-                    dataHeader.map((data, index: number) => (
-                      <tr
-                        key={index}
-                        className="text-center"
-                        onClick={() => getDataUser()}
-                      >
-                        <td className="border-2 border-ownGray-200">
-                          {index + 1}
-                        </td>
-                        <td className="border-2 border-ownGray-200">
-                          {data[4941]}
-                        </td>
-                        <td className="border-2 border-ownGray-200">
-                          {data[6620]}
-                        </td>
-                        <td className="border-2 border-ownGray-200">
-                          {text.man}
-                        </td>
-                        <td className="border-2 border-ownGray-200">
-                          {data[4944]}
-                        </td>
-                        <td className="border-2 border-ownGray-200">
-                          {text.done}
-                        </td>
-                      </tr>
-                    ))}
-
-                  {isLoading && (
-                    <>
-                      <Spinner />
-                    </>
-                  )}
-                </tbody>
-              </table>
-
-              <div className="flex items-center justify-end gap-2 text-center">
-                <button
-                  className="cursor-pointer rounded-xl bg-ownGray-200 p-2 text-sm font-semibold hover:bg-ownGray-300"
-                  onClick={() => setPage((old) => Math.max(old - 1, 0))}
-                  disabled={page === 1}
-                >
-                  {text.previousPage}
-                </button>
-                <p className="rounded-sm border-b-2 border-ownGray-500 bg-ownGray-100 px-3 py-1 text-sm font-bold">
-                  {page}
-                </p>
-                <button
-                  className="cursor-pointer rounded-xl bg-ownGray-200 p-2 text-sm font-semibold hover:bg-ownGray-300"
-                  onClick={() => {
-                    setPage((old) => old + 1);
-                  }}
-                  disabled={dataHeader.length < pageSize}
-                >
-                  {text.nextPage}
-                </button>
-
-                {isFetching ? <Spinner /> : null}
-              </div>
+                ))}
+              </tbody>
+            </table>
+            {/* Pagination controls */}
+            <div className={styles.paginationContent}>
+              <button
+                className={
+                  page === 1
+                    ? `${styles.disabledButton}`
+                    : `${styles.activeButton}`
+                }
+                onClick={() => setPage((old) => old - 1)}
+                disabled={page === 1}
+              >
+                {text.previousPage}
+              </button>
+              <p className={styles.pageTextContent}>Page {page}</p>
+              <button
+                className={
+                  userTableData?.length < pageSize
+                    ? `${styles.disabledButton}`
+                    : `${styles.activeButton}`
+                }
+                onClick={() => {
+                  setPage((old) => old + 1);
+                  console.log(pageSize * (page - 1));
+                }}
+                disabled={userTableData?.length < pageSize || isFetching}
+              >
+                {text.nextPage}
+              </button>
+              {isFetching || (tableDataLoading && <Spinner />)}
             </div>
-          </Modal>
-        </>
+          </div>
+        </Modal>
       )}
     </form>
   );

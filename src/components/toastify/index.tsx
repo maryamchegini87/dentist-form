@@ -10,6 +10,7 @@ import { text } from "./text";
 
 interface IProps {
   getError?: boolean;
+  id: number;
   postError?: boolean;
   isSuccess?: boolean;
   TextWarning?: string;
@@ -18,16 +19,18 @@ interface IProps {
 const Toastify: React.FC<IProps> = ({
   getError,
   postError,
+  id,
   isSuccess,
   TextWarning,
 }) => {
   const navigate = useNavigate();
 
-  const showSuccessToastMessage = () => {
+  const showSuccessToastMessage = (id: number) => {
     toast.success(`${text.succeedSubmit}`, {
       position: "bottom-left",
       className: styles.successToast,
       autoClose: 1000,
+      toastId: id,
       transition: Zoom,
       hideProgressBar: true,
       pauseOnHover: false,
@@ -35,11 +38,12 @@ const Toastify: React.FC<IProps> = ({
     });
   };
 
-  const showErrorToastMessage = () => {
+  const showErrorToastMessage = (id: number) => {
     toast.error(`${text.postErrorDescription}`, {
       position: "bottom-left",
       className: styles.errorToast,
       autoClose: 1000,
+      toastId: id,
       transition: Zoom,
       hideProgressBar: true,
       pauseOnHover: false,
@@ -47,11 +51,12 @@ const Toastify: React.FC<IProps> = ({
     });
   };
 
-  const showGetErrorToastMessage = () => {
+  const showGetErrorToastMessage = (id: number) => {
     toast.error(`${text.getErrorDescription}`, {
       position: "bottom-left",
       className: styles.errorToast,
       autoClose: 1000,
+      toastId: id,
       transition: Zoom,
       hideProgressBar: true,
       pauseOnHover: false,
@@ -60,11 +65,12 @@ const Toastify: React.FC<IProps> = ({
   };
 
   useEffect(() => {
-    const showWarningToastMessage = () => {
+    const showWarningToastMessage = (id: number) => {
       toast.warn(`${TextWarning}`, {
         position: "top-center",
         className: styles.warningToast,
         autoClose: 2000,
+        toastId: id,
         transition: Zoom,
         hideProgressBar: true,
         pauseOnHover: true,
@@ -72,15 +78,15 @@ const Toastify: React.FC<IProps> = ({
       });
     };
     if (getError) {
-      showGetErrorToastMessage();
+      showGetErrorToastMessage(id);
     } else if (postError) {
-      showErrorToastMessage();
+      showErrorToastMessage(id);
     } else if (isSuccess) {
-      showSuccessToastMessage();
+      showSuccessToastMessage(id);
     } else if (TextWarning) {
-      showWarningToastMessage();
+      showWarningToastMessage(id);
     }
-  }, [getError, postError, isSuccess, TextWarning, navigate]);
+  }, [getError, postError, isSuccess, TextWarning, navigate, id]);
 
   return (
     <>

@@ -1,6 +1,60 @@
 .container {
-  @apply flex flex-col gap-2 bg-white bg-opacity-80 p-2 w-full;
+  @apply flex flex-col gap-2 bg-white bg-opacity-80 p-2 w-full rounded-lg mb-2;
+
   .content {
     @apply flex items-center gap-2;
+  }
+
+  .tableContent {
+    @apply relative justify-center border-2 col-span-1 bg-white my-2 p-2 rounded-lg overflow-x-auto;
+
+    .table {
+      @apply md:flex-col xs:flex-col mb-4 border w-full min-w-max overflow-scroll table-auto;
+
+      .tableHead {
+        @apply bg-ownPurple-500 rounded-lg text-sm text-white;
+
+        .firstTableHeadItem {
+          @apply p-2 rounded-tr-lg border-2 border-white;
+        }
+
+        .centerTableHeadItem {
+          @apply border-2 border-white p-2;
+        }
+
+        .lastTableHeadItem {
+          @apply rounded-tl-lg p-2 border-2 border-white;
+        }
+      }
+
+      .tableRowBody {
+        @apply text-center border-2 border-white bg-slate-200 hover:bg-slate-100 cursor-pointer;
+
+        .tableBodyItem {
+          @apply p-2;
+
+          .deleteButton {
+            @apply m-4 my-2 flex w-full justify-center rounded-lg bg-ownPurple-500 px-4 py-2 text-center text-sm font-semibold leading-5 text-white duration-300 hover:bg-ownPurple-700;
+          }
+        }
+      }
+    }
+
+    .paginationContent {
+      @apply flex justify-end items-center gap-2 text-center;
+
+      .disabledButton {
+        @apply bg-gray-100 text-gray-300 p-2 rounded-xl font-semibold text-sm;
+      }
+
+      .pageTextContent {
+        @apply border-ownGray-500 bg-ownGray-100 px-3 py-1 border-b-2 rounded-sm font-bold text-sm;
+      }
+
+      .activeButton {
+        @apply bg-ownGray-200 hover:bg-ownGray-300 p-2 rounded-xl font-semibold text-sm cursor-pointer;
+      }
+    }
+
   }
 }
