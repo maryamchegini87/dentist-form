@@ -1,5 +1,5 @@
 .content {
-  @apply flex flex-col items-center gap-4 text-sm font-bold border-2 border-gray-200 rounded-md py-2 px-4 w-full;
+  @apply flex flex-col items-center gap-4 text-sm font-bold border-2 bg-white border-gray-200 rounded-md py-2 px-4 w-full;
 
   .questionContent {
     @apply w-full inline-flex items-center justify-between;
@@ -14,13 +14,17 @@
       }
     }
   }
+
   .checkBoxContent {
     @apply w-full flex flex-wrap items-center gap-1;
+
     .checkBoxLabel {
       @apply flex flex-grow border-2 has-[input:checked]:bg-ownPurple-500 has-[input:checked]:text-white has-[input:checked]:border-ownPurple-700 border-ownGray-200 rounded-lg px-2 py-2 hover:bg-ownPurple-500 hover:border-ownPurple-700 hover:text-white duration-300;
+
       .checkBoxIcon {
         @apply focus:ring-ownPurple-700 focus:text-ownPurple-700 has-[input:checked]:ring-ownPurple-700 border-2 border-ownPurple-600 rounded-md text-ownPurple-500 bg-gray-100 checked:bg-ownPurple-700 duration-300;
       }
+
       .checkBoxOption {
         @apply text-sm pr-2;
       }

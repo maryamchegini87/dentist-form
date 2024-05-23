@@ -1,6 +1,27 @@
 .container {
   @apply flex flex-col gap-2 w-full;
-  .content {
+
+  .bigContent {
     @apply flex flex-col gap-2 p-2;
+
+    .titleContent {
+      @apply font-bold pr-3;
+    }
+
+    .firstContent {
+      @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2 rounded-lg p-2;
+
+      .innerContent {
+        @apply flex flex-col gap-2;
+      }
+    }
+
+    .secondContent {
+      @apply grid grid-cols-2 md:grid-cols-4 gap-2 rounded-lg p-2;
+    }
+
+    .thirdContent {
+      @apply grid grid-cols-1 gap-2 rounded-lg p-2;
+    }
   }
 }

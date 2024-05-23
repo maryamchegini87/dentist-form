@@ -1,19 +1,13 @@
-import { useState } from 'react';
+import { useState } from "react";
 
-import {
-  CloseButtonIcon,
-  HomeIcon,
-} from 'assets/SVG';
-import classNames from 'classnames';
-import { HOME_ROUTE } from 'constants/routes';
-import { RiMenu2Fill } from 'react-icons/ri';
-import {
-  Link,
-  useLocation,
-} from 'react-router-dom';
+import { CloseButtonIcon, HomeIcon } from "assets/SVG";
+import classNames from "classnames";
+import { HOME_ROUTE } from "constants/routes";
+import { RiMenu2Fill } from "react-icons/ri";
+import { Link, useLocation } from "react-router-dom";
 
-import styles from './styles.module.scss';
-import { text } from './text';
+import styles from "./styles.module.scss";
+import { text } from "./text";
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,12 +17,12 @@ const Navbar: React.FC = () => {
     <>
       {location.pathname !== "/" && (
         <>
-          <div className="flex justify-end lg:justify-start items-center gap-4 md:bg-white p-4 w-full font-bold z-10">
+          <div className={styles.container}>
             <div className={styles.contentMenu}>
               <Link to={HOME_ROUTE}>
                 <div className={styles.home}>
                   <img src={HomeIcon} alt="HomePage" />
-                  <span className="md:inline xs:hidden">{text.home}</span>
+                  <span className="xs:hidden md:inline">{text.home}</span>
                 </div>
               </Link>
 
@@ -87,7 +81,7 @@ const Navbar: React.FC = () => {
               </Link> */}
             </div>
             <div onClick={() => setIsOpen(true)} className="lg:hidden">
-              <RiMenu2Fill className="w-[30px] h-[30px]" />
+              <RiMenu2Fill className="h-[30px] w-[30px]" />
             </div>
           </div>
           {/* hamburger menu in mobile */}
@@ -102,7 +96,7 @@ const Navbar: React.FC = () => {
               <img
                 src={CloseButtonIcon}
                 alt="HomePage"
-                className="bg-white p-1 rounded-full"
+                className="rounded-full bg-white p-1"
                 onClick={() => setIsOpen(false)}
               />
             </div>

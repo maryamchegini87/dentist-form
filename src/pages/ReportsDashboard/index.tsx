@@ -66,7 +66,7 @@ const ReportsDashboard = () => {
           />
           <Button
             type="submit"
-            contentClassName="w-full pt-5"
+            contentClassName={styles.submitButton}
             buttonName={text.search}
             isLoading={searchPending}
           />
