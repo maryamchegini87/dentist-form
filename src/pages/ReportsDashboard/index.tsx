@@ -2,7 +2,7 @@ import { DateInput } from "components/dateInput";
 import { Button, TextInput } from "components/partials";
 import Table from "components/table";
 import Toastify from "components/toastify";
-import { RD_JobId } from "constants/services";
+import { Dashboard_Show_Table_JobId } from "constants/services";
 import { ReportsDashboardDto } from "dto/ReportsDashboardDto.dto";
 import { tableDashboardItem } from "models/DentalSpecialty";
 import { useForm } from "react-hook-form";
@@ -21,9 +21,9 @@ const ReportsDashboard = () => {
     isPending: searchPending,
     isError: searchError,
   } = useMutation({
-    mutationKey: ["searchUserData", RD_JobId],
+    mutationKey: ["searchUserData", Dashboard_Show_Table_JobId],
     mutationFn: (dataInfo: ReportsDashboardDto) =>
-      requestFunction({ jobId: RD_JobId, dataInfo }),
+      requestFunction({ jobId: Dashboard_Show_Table_JobId, dataInfo }),
   });
 
   const {
