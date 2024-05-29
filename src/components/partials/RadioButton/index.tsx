@@ -1,28 +1,25 @@
-import {
-  forwardRef,
-  InputHTMLAttributes,
-  ReactNode,
-  useState,
-} from 'react';
+import { forwardRef, InputHTMLAttributes, ReactNode, useState } from "react";
 
-import {
-  EducationalContentIcon,
-  GuideIcon,
-} from 'assets/SVG';
-import classNames from 'classnames';
-import Modal from 'components/modal';
-import { IOption } from 'types';
+import { EducationalContentIcon, GuideIcon } from "assets/SVG";
+import classNames from "classnames";
+import Modal from "components/modal";
+import { IOption } from "types";
 
-import styles from './styles.module.scss';
-import { text } from './text';
+import styles from "./styles.module.scss";
+import { text } from "./text";
 
 interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   labelClassName?: string;
   fieldClassName?: string;
+  wrapperClassName?: string;
+  buttonClassName?: string;
+  questionContentStyles?: string;
+  radioButtonWrapper?: string;
   options: IOption[];
   guideContent?: ReactNode;
   educationalContent?: ReactNode;
+  isError?: boolean;
 }
 
 type Ref = HTMLInputElement;
@@ -33,9 +30,13 @@ export const RadioButton = forwardRef<Ref, IProps>(
       label,
       labelClassName,
       fieldClassName,
+      buttonClassName,
+      wrapperClassName,
+      questionContentStyles,
       options,
       guideContent,
       educationalContent,
+      // radioButtonWrapper,
       ...props
     },
     ref
@@ -45,8 +46,10 @@ export const RadioButton = forwardRef<Ref, IProps>(
       useState(false);
 
     return (
-      <div className={styles.content}>
-        <div className={styles.questionContent}>
+      <div className={classNames(styles.content, wrapperClassName)}>
+        <div
+          className={classNames(styles.questionContent, questionContentStyles)}
+        >
           <label
             className={classNames(styles.label, labelClassName)}
             htmlFor={props.id}
@@ -70,9 +73,12 @@ export const RadioButton = forwardRef<Ref, IProps>(
         </div>
         <div className={classNames(styles.radioContent, fieldClassName)}>
           {options.map((option, index) => (
-            <label className={styles.radioLabel} key={index}>
+            <label
+              className={classNames(styles.radioLabel, buttonClassName)}
+              key={index}
+            >
               <input
-                className={styles.radioInput}
+                className={classNames(styles.radioInput)}
                 type="radio"
                 value={option.value}
                 {...props}

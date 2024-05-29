@@ -6,7 +6,7 @@
   }
 
   .tableContent {
-    @apply relative justify-center border-2 col-span-1 bg-white my-2 p-2 rounded-lg overflow-x-auto;
+    @apply relative justify-center col-span-1 my-2 p-2 rounded-lg overflow-x-auto;
 
     .table {
       @apply md:flex-col xs:flex-col mb-4 border w-full min-w-max overflow-scroll table-auto;
@@ -55,6 +55,5 @@
         @apply bg-ownGray-200 hover:bg-ownGray-300 p-2 rounded-xl font-semibold text-sm cursor-pointer;
       }
     }
-
   }
 }
