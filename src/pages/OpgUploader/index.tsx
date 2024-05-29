@@ -1,42 +1,26 @@
+import { useEffect } from "react";
+
 import Header from "components/header";
 import { TextInput } from "components/partials";
 import Textarea from "components/partials/Textarea";
-import { Header_JobId } from "constants/services";
-import { HeaderDto } from "dto/HeaderDto.dto";
+import {
+  Opg_Upload_Get_By_Id_JobId,
+  Opg_Upload_Get_By_RfId_JobId,
+  Opg_Upload_Show_Header_Table_JobId,
+} from "constants/services";
 import { OpgUploaderDto } from "dto/OpgUploaderDto.dto";
 import { useForm } from "react-hook-form";
-import { requestFunction } from "services/functions";
 
 import { classValidatorResolver } from "@hookform/resolvers/class-validator";
-import { useMutation } from "@tanstack/react-query";
 
 import styles from "./styles.module.scss";
 import { text } from "./text";
 
 const OpgUploader = () => {
   const {
-    mutate: headerMutate,
-    isPending: headerPending,
-    isError: headerError,
-  } = useMutation({
-    mutationKey: ["getUserData", Header_JobId],
-    mutationFn: (dataInfo: HeaderDto) =>
-      requestFunction({ jobId: Header_JobId, dataInfo }),
-  });
-
-  // const {
-  //   mutate: uploadMutate,
-  //   isPending: uploadPending,
-  //   isError: uploadError,
-  // } = useMutation({
-  //   mutationKey: ["submitUserData", OpgUploader_JobId],
-  //   mutationFn: (dataInfo: OpgUploaderDto) =>
-  //     requestFunction({ jobId: OpgUploader_JobId, dataInfo }),
-  // });
-
-  const {
     register,
     // handleSubmit,
+    reset,
     setValue,
     formState: { errors },
   } = useForm<OpgUploaderDto>({
@@ -44,26 +28,22 @@ const OpgUploader = () => {
     resolver: classValidatorResolver(OpgUploaderDto),
   });
 
-  // get data with nationalCode
-
-  // const { mutate: GetDataMutate } = useMutation({
-  //   mutationKey: ["postTableData", Get_By_Id_JobId],
-  //   mutationFn: (dataInfo: object) =>
-  //     requestFunction(Get_By_Id_JobId, dataInfo),
-  // });
-
-  // const onSubmit = (data: OpgUploaderDto) => {
-  //   // console.log(data, "test");
-  //   uploadMutate(data);
-  // };
+  useEffect(() => {
+    const values = JSON.parse(`${localStorage.getItem("headerData")}`);
+    if (values) {
+      reset({
+        "1578722574644": values[1578722574644],
+        "1578722579550": values[1578722579550],
+      });
+    }
+  }, []);
 
   return (
     <div className={styles.container}>
       <Header
-        mutate={headerMutate}
-        pending={headerPending}
-        error={headerError}
-        // getDataUser={() => GetDataMutate (dataInfo)}
+        Get_ById_JobId={Opg_Upload_Get_By_Id_JobId}
+        Get_RfId_JobId={Opg_Upload_Get_By_RfId_JobId}
+        ShowJobId={Opg_Upload_Show_Header_Table_JobId}
       />
       <form>
         {/* {uploadError && <Toastify id={8} getError={uploadError} />}  */}
