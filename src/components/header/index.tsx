@@ -1,5 +1,5 @@
 // Import necessary dependencies and components
-import { MouseEventHandler, useEffect, useState } from "react";
+import { MouseEventHandler, SetStateAction, useEffect, useState } from "react";
 
 import Modal from "components/modal";
 import { Button, RadioButton, TextInput } from "components/partials";
@@ -25,8 +25,10 @@ interface IProps {
   nationalCodeMutate?: MouseEventHandler<HTMLTableRowElement> | undefined;
   rfIdMutate?: MouseEventHandler<HTMLTableRowElement> | undefined;
   pending?: boolean;
+  isShow?: boolean;
   error?: boolean;
   getUserData?: () => void;
+  setRender: (value: SetStateAction<boolean>) => void;
   ShowJobId: number;
   Get_ById_JobId: number;
   Get_RfId_JobId: number;
@@ -46,7 +48,7 @@ const Header: React.FC<IProps> = ({
   ShowJobId,
   Get_ById_JobId,
   Get_RfId_JobId,
-  // nationalCodeMutate,
+  setRender,
 }) => {
   const [isShow, setIsShow] = useState(false);
   const [nationalCode, setNationalCode] = useState("");
@@ -93,6 +95,8 @@ const Header: React.FC<IProps> = ({
         console.log("response get_ById_JobId", response);
         if (response.data.length !== 0) {
           localStorage.setItem("headerData", JSON.stringify(response.data));
+          setIsShow(false);
+          setRender((prev) => !prev);
         }
         return response.data;
       },
@@ -120,11 +124,14 @@ const Header: React.FC<IProps> = ({
       });
       if (response.data.length !== 0) {
         localStorage.setItem("headerData", JSON.stringify(response.data));
+        setIsShow(false);
+        setRender((prev) => !prev);
       }
       return response.data;
     },
     onSuccess: () => {
       setIsShow(false);
+      setRender((prev) => !prev);
       const values = JSON.parse(`${localStorage.getItem("headerData")}`);
       if (values) {
         reset({
@@ -211,7 +218,7 @@ const Header: React.FC<IProps> = ({
                   </tr>
                 </thead>
                 <tbody>
-                  {userTableData?.map((row, index) => (
+                  {userTableData.map((row, index) => (
                     <tr
                       key={index}
                       className={styles.tableRowBody}
@@ -250,7 +257,7 @@ const Header: React.FC<IProps> = ({
                 <button
                   type="button"
                   className={
-                    userTableData?.length < pageSize
+                    userTableData.length < pageSize
                       ? `${styles.disabledButton}`
                       : `${styles.activeButton}`
                   }
@@ -258,7 +265,7 @@ const Header: React.FC<IProps> = ({
                     setPage((old) => old + 1);
                     console.log(pageSize * (page - 1));
                   }}
-                  disabled={userTableData?.length < pageSize || isFetching}
+                  disabled={userTableData.length < pageSize || isFetching}
                 >
                   {text.nextPage}
                 </button>
