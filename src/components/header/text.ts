@@ -1,7 +1,7 @@
 export const text = {
   rfId: "RFID",
   familyName: "نام خانوادگی",
-  fullName: "نام و نام خانوادگی",
+  fullName: "نام خانوادگی",
   nationalCode: "کد ملی",
   medicalStatus: "وضعیت خدمت",
   show: "نمایش",
@@ -12,4 +12,7 @@ export const text = {
   gender: "جنسیت",
   man: "مرد",
   done: "انجام شده",
+  notDone: "انجام نشده",
+  firstName: "نام",
+  lastName: "نام خانوادگی",
 };

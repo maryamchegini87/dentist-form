@@ -2,7 +2,7 @@
   @apply flex flex-col gap-2 p-2 w-full rounded-lg mb-2;
 
   .content {
-    @apply flex items-center gap-2;
+    @apply grid grid-cols-1 md:grid-cols-3 items-center gap-2;
   }
 
   .tableContent {
