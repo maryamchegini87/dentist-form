@@ -11,5 +11,9 @@ export const text = {
   gender: "جنسیت",
   acceptDate: "تاریخ پذیرش",
   statusVisit: "وضعیت معاینه دندان",
+<<<<<<< HEAD
   statusPapSmear: "وضعیت عکس دندان",
+=======
+  statusOpg: "وضعیت عکس دندان",
+>>>>>>> b461885e8221fb54d149f1d43194a2569b9fb719
 };

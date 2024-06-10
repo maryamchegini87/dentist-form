@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import Header from "components/header";
 import { TextInput } from "components/partials";
@@ -17,6 +17,8 @@ import styles from "./styles.module.scss";
 import { text } from "./text";
 
 const OpgUploader = () => {
+  const [render, setRender] = useState(false);
+
   const {
     register,
     // handleSubmit,
@@ -36,7 +38,7 @@ const OpgUploader = () => {
         "1578722579550": values[1578722579550],
       });
     }
-  }, []);
+  }, [render]);
 
   return (
     <div className={styles.container}>
@@ -44,6 +46,7 @@ const OpgUploader = () => {
         Get_ById_JobId={Opg_Upload_Get_By_Id_JobId}
         Get_RfId_JobId={Opg_Upload_Get_By_RfId_JobId}
         ShowJobId={Opg_Upload_Show_Header_Table_JobId}
+        setRender={setRender}
       />
       <form>
         {/* {uploadError && <Toastify id={8} getError={uploadError} />}  */}

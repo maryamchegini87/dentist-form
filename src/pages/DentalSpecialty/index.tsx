@@ -38,6 +38,7 @@ const DentalSpecialty = () => {
   });
 
   const [tableData, setTableData] = useState<ITableData[]>([]);
+  const [render, setRender] = useState(false);
 
   const radioGraphyType: string | string[] = watch("1560343406066") || "";
   const radioGraphyLocation: string | string[] = watch("1561376502549") || "";
@@ -121,7 +122,7 @@ const DentalSpecialty = () => {
         "1560343507660": values[1560343507660],
       });
     }
-  }, []);
+  }, [render]);
 
   return (
     <div className={styles.container}>
@@ -129,6 +130,7 @@ const DentalSpecialty = () => {
         Get_ById_JobId={Dental_Specialty_Get_By_Id_JobId}
         Get_RfId_JobId={Dental_Specialty_Get_By_RfId_JobId}
         ShowJobId={Dental_Specialty_Show_Header_Table_JobId}
+        setRender={setRender}
       />
 
       <form>
