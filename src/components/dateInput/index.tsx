@@ -1,16 +1,11 @@
-import { EventIcon } from 'assets/SVG';
-import classNames from 'classnames';
-import persian from 'react-date-object/calendars/persian';
-import persian_fa from 'react-date-object/locales/persian_fa';
-import {
-  Control,
-  Controller,
-  FieldValues,
-  Path,
-} from 'react-hook-form';
-import DatePicker from 'react-multi-date-picker';
+import { EventIcon } from "assets/SVG";
+import classNames from "classnames";
+import persian from "react-date-object/calendars/persian";
+import persian_fa from "react-date-object/locales/persian_fa";
+import { Control, Controller, FieldValues, Path } from "react-hook-form";
+import DatePicker, { DateObject, Value } from "react-multi-date-picker";
 
-import styles from './styles.module.scss';
+import styles from "./styles.module.scss";
 
 interface IProps<T extends FieldValues> {
   label: string;
@@ -19,6 +14,7 @@ interface IProps<T extends FieldValues> {
   labelClassName?: string;
   fieldClassName?: string;
   isError?: boolean;
+  values?: Value | undefined | DateObject | object;
 }
 
 export const DateInput = <T extends FieldValues>({
@@ -27,6 +23,7 @@ export const DateInput = <T extends FieldValues>({
   control,
   fieldClassName,
   labelClassName,
+  values,
   isError = false,
 }: IProps<T>) => {
   return (
@@ -58,7 +55,7 @@ export const DateInput = <T extends FieldValues>({
                 fixMainPosition={false}
                 showOtherDays
                 fixRelativePosition={false}
-                value={value || ""}
+                value={(value as undefined) || "" || (values as undefined)}
                 onChange={(date) => {
                   onChange(date ? date.toString() : "");
                 }}

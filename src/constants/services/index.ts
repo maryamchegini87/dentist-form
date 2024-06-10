@@ -21,3 +21,4 @@ export const Opg_Upload_Submit_JobId = 155;
 
 // dashboard
 export const Dashboard_Show_Table_JobId = 162;
+export const Opg_Dashboard_Show_Table_JobId = 163;
