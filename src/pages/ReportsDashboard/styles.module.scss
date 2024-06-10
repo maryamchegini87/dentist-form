@@ -31,8 +31,7 @@
         @apply text-center border-2 border-white;
 
         .tableBodyItem {
-          @apply bg-ownGray-200;
-
+          @apply bg-ownGray-200 p-2;
         }
 
         .tableBodyLastItem {
@@ -60,7 +59,6 @@
         @apply bg-ownGray-200 hover:bg-ownGray-300 p-2 rounded-xl font-semibold text-sm cursor-pointer;
       }
     }
-
   }
 
   .wrapper {

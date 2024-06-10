@@ -2,7 +2,12 @@ import { useState } from "react";
 
 import { CloseButtonIcon, HomeIcon } from "assets/SVG";
 import classNames from "classnames";
-import { HOME_ROUTE } from "constants/routes";
+import {
+  DENTAL_SPECIALTY,
+  HOME_ROUTE,
+  OPG_DASHBOARD,
+  REPORTS_DASHBOARD,
+} from "constants/routes";
 import { RiMenu2Fill } from "react-icons/ri";
 import { Link, useLocation } from "react-router-dom";
 
@@ -12,6 +17,7 @@ import { text } from "./text";
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
+  const route = location.pathname;
 
   return (
     <>
@@ -22,10 +28,32 @@ const Navbar: React.FC = () => {
               <Link to={HOME_ROUTE}>
                 <div className={styles.home}>
                   <img src={HomeIcon} alt="HomePage" />
-                  <span className="xs:hidden md:inline">{text.home}</span>
+                  <span className="md:inline xs:hidden">{text.home}</span>
                 </div>
               </Link>
+              {route === REPORTS_DASHBOARD && (
+                <Link to={DENTAL_SPECIALTY}>
+                  <div
+                    className={`${styles.home} ${
+                      route === REPORTS_DASHBOARD ? styles.menuItem : ""
+                    }`}
+                  >
+                    {text.dentalSpecialty}
+                  </div>
+                </Link>
+              )}
 
+              {route === OPG_DASHBOARD && (
+                <Link to={DENTAL_SPECIALTY}>
+                  <div
+                    className={`${styles.home} ${
+                      route === OPG_DASHBOARD ? styles.menuItem : ""
+                    }`}
+                  >
+                    {text.opgUpload}
+                  </div>
+                </Link>
+              )}
               {/* <Link to={RESULT_ANNOUNCEMENT}>
                 <div
                   className={`${styles.home} ${
@@ -81,7 +109,7 @@ const Navbar: React.FC = () => {
               </Link> */}
             </div>
             <div onClick={() => setIsOpen(true)} className="lg:hidden">
-              <RiMenu2Fill className="h-[30px] w-[30px]" />
+              <RiMenu2Fill className="w-[30px] h-[30px]" />
             </div>
           </div>
           {/* hamburger menu in mobile */}
@@ -96,7 +124,7 @@ const Navbar: React.FC = () => {
               <img
                 src={CloseButtonIcon}
                 alt="HomePage"
-                className="rounded-full bg-white p-1"
+                className="bg-white p-1 rounded-full"
                 onClick={() => setIsOpen(false)}
               />
             </div>

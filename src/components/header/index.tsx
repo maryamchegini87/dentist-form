@@ -240,17 +240,6 @@ const Header: React.FC<IProps> = ({
           {...register("1585472454126")}
         />
       </div>
-<<<<<<< HEAD
-      <RadioButton
-        label={text.medicalStatus}
-        questionContentStyles="!justify-start"
-        options={serviceStatusOptions}
-        id="1585472454126"
-        {...register("1585472454126")}
-      />
-=======
-
->>>>>>> b461885e8221fb54d149f1d43194a2569b9fb719
       <Button
         fieldClassName="w-full"
         type="submit"

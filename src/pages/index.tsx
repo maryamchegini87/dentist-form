@@ -10,7 +10,7 @@ const ENasim: React.FC = () => {
   // JUST IN DEVELOPMENT MODE
 
   const token =
-    "ndjihdbyhshkpxehxaqgplyhpctiwjbnbqaerjetrlemeswythfoscmfvxnmwbqfdksqsksonigjnwnetyhowilvhrcydovc";
+    "aphuvkorivqfhwejpudnxfhscibyefedbypucbkcxmrumgmfvljpvjxkulfrkkjdbtkxibiqmjrivotwyiykywlrfbxitgbo";
   localStorage.setItem("token", token);
 
   // JUST IN DEVELOPMENT MODE

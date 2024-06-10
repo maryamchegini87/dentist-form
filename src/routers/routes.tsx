@@ -4,10 +4,12 @@ import {
   DENTAL_SPECIALTY,
   ERROR_ROUTE,
   HOME_ROUTE,
+  OPG_DASHBOARD,
   OPG_UPLOADER,
   REPORTS_DASHBOARD,
 } from "constants/routes";
 import { useRoutes } from "react-router-dom";
+import OpgDashboard from "pages/OpgDashboard";
 
 // protected
 const ENasim = lazy(() => import("pages"));
@@ -41,6 +43,10 @@ export const Routes = () =>
         {
           path: REPORTS_DASHBOARD,
           element: <ReportsDashboard />,
+        },
+        {
+          path: OPG_DASHBOARD,
+          element: <OpgDashboard />,
         },
       ],
     },

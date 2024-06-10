@@ -1,11 +1,67 @@
 .container {
-  @apply flex flex-col gap-2 p-2 w-full;
+  @apply w-full grid items-end grid-cols-1 md:grid-cols-4 gap-4 px-6;
 
-  .content {
-    @apply grid md:grid-cols-4 gap-2 place-items-center;
+  .tableContainer {
+    @apply grid md:col-span-4 gap-4;
+  }
 
-    .submitButton {
-      @apply w-full pt-5;
+  .tableContent {
+    @apply w-full relative justify-center border-2 col-span-1 bg-white my-2 p-2 rounded-lg overflow-x-auto;
+
+    .table {
+      @apply md:flex-col xs:flex-col mb-4 border w-full min-w-max overflow-scroll table-auto;
+
+      .tableHead {
+        @apply bg-ownPurple-500 rounded-lg text-sm text-white;
+
+        .firstTableHeadItem {
+          @apply p-2 rounded-tr-lg border-2 border-white;
+        }
+
+        .centerTableHeadItem {
+          @apply border-2 border-white p-2;
+        }
+
+        .lastTableHeadItem {
+          @apply rounded-tl-lg p-2 border-2 border-white;
+        }
+      }
+
+      .tableRowBody {
+        @apply text-center border-2 border-white;
+
+        .tableBodyItem {
+          @apply bg-ownGray-200 p-2;
+        }
+
+        .tableBodyLastItem {
+          @apply flex bg-ownGray-200;
+
+          .deleteButton {
+            @apply m-4 my-2 flex w-full justify-center rounded-lg bg-ownPurple-500 px-4 py-2 text-center text-sm font-semibold leading-5 text-white duration-300 hover:bg-ownPurple-700;
+          }
+        }
+      }
     }
+
+    .paginationContent {
+      @apply flex justify-end items-center gap-2 text-center;
+
+      .disabledButton {
+        @apply bg-gray-100 text-gray-300 p-2 rounded-xl font-semibold text-sm;
+      }
+
+      .pageTextContent {
+        @apply border-ownGray-500 bg-ownGray-100 px-3 py-1 border-b-2 rounded-sm font-bold text-sm;
+      }
+
+      .activeButton {
+        @apply bg-ownGray-200 hover:bg-ownGray-300 p-2 rounded-xl font-semibold text-sm cursor-pointer;
+      }
+    }
+  }
+
+  .wrapper {
+    @apply md:flex md:justify-end md:items-end border-2 border-ownGray-200 bg-white bg-opacity-90 p-2 rounded-lg w-full;
   }
 }
