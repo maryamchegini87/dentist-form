@@ -5,6 +5,12 @@ import Navbar from "components/navbar";
 import { Outlet } from "react-router-dom";
 
 import styles from "./styles.module.scss";
+// import { useMutation } from "@tanstack/react-query";
+// import UnauthorizedPage from "components/error/UnauthorizedPage";
+// import Loading from "components/loading";
+// import { AUTH_JobId } from "constants/services";
+// import { requestFn } from "services/functions";
+// import { IToken } from "types";
 
 const ENasim: React.FC = () => {
   // JUST IN DEVELOPMENT MODE
@@ -13,22 +19,26 @@ const ENasim: React.FC = () => {
     "aphuvkorivqfhwejpudnxfhscibyefedbypucbkcxmrumgmfvljpvjxkulfrkkjdbtkxibiqmjrivotwyiykywlrfbxitgbo";
   localStorage.setItem("token", token);
 
-  // JUST IN DEVELOPMENT MODE
-
-  // const [isAuthorized, setIsAuthorized] = useState(false);
+  // const [isAuthorized, setIsAuthorized] = useState(null);
   // const {
   //   mutate,
-  //   isPending: isLoading,
+  //   // isPending: isLoading,
   //   // isError,
   //   // error,
   // } = useMutation({
   //   mutationKey: ["postUserData", AUTH_JobId],
-  //   mutationFn: (dataInfo: IToken) => requestFunction(AUTH_JobId, dataInfo),
+  //   mutationFn: (dataInfo: IToken) => requestFn(AUTH_JobId, dataInfo),
   //   onSuccess: (data) => {
+  //     //@ts-expect-error explain
   //     localStorage.setItem("token", data.token);
+  //     //@ts-expect-error explain
   //     if (data.error === false) {
+  //       //@ts-expect-error explain
   //       setIsAuthorized(true);
   //       localStorage.setItem("userData", JSON.stringify(data.data));
+  //     } else {
+  //       //@ts-expect-error explain
+  //       setIsAuthorized(false);
   //     }
   //   },
   // });
@@ -58,19 +68,13 @@ const ENasim: React.FC = () => {
   //   };
   // }, []);
 
-  // if (isLoading) {
-  //   return <Loading />;
-  // }
-
   // // if (isError) {
   // //   return <ErrorPage message={error.message || "Server Error"} />;
   // // }
 
-  // if (!isAuthorized) {
+  // if (isAuthorized === false) {
   //   return <UnauthorizedPage />;
-  // }
-
-  // if (isAuthorized) {
+  // } else if (isAuthorized === true) {
   return (
     <div
       className={styles.container}
@@ -89,6 +93,8 @@ const ENasim: React.FC = () => {
       </div>
     </div>
   );
+  // } else {
+  //   return <Loading />;
   // }
 };
 
