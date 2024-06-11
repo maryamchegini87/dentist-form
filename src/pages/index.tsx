@@ -1,10 +1,11 @@
-import React from "react";
+import React, { useEffect } from "react";
 
 import backgroundImg from "assets/bgDentistry.jpg";
 import Navbar from "components/navbar";
 import { Outlet } from "react-router-dom";
 
 import styles from "./styles.module.scss";
+
 // import { useMutation } from "@tanstack/react-query";
 // import UnauthorizedPage from "components/error/UnauthorizedPage";
 // import Loading from "components/loading";
@@ -67,6 +68,11 @@ const ENasim: React.FC = () => {
   //     localStorage.removeItem("userData");
   //   };
   // }, []);
+
+  useEffect(() => {
+    localStorage.removeItem("headerData");
+    localStorage.removeItem("userDataHeader");
+  }, []);
 
   // // if (isError) {
   // //   return <ErrorPage message={error.message || "Server Error"} />;

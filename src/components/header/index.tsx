@@ -1,7 +1,6 @@
 // Import necessary dependencies and components
 import { MouseEventHandler, SetStateAction, useEffect, useState } from "react";
 
-// import classNames from "classnames";
 import Modal from "components/modal";
 import { Button, RadioButton, TextInput } from "components/partials";
 import Spinner from "components/spinner";
@@ -58,7 +57,7 @@ const Header: React.FC<IProps> = ({
 }) => {
   const [isShow, setIsShow] = useState(false);
   const [userTableData, setUserTableData] = useState<ITableData[]>([]);
-  const { register, setValue, handleSubmit, reset } = useForm<IForm>({
+  const { register, handleSubmit, reset } = useForm<IForm>({
     mode: "all",
   });
 
@@ -146,44 +145,42 @@ const Header: React.FC<IProps> = ({
     fetchTableData();
   }, [page]);
 
-  // Populate form data from local storage
-  useEffect(() => {
-    const userDataHeader = JSON.parse(
-      localStorage.getItem("userDataHeader") || "{}"
-    );
-    if (userDataHeader) {
-      setValue(
-        "1585472454126",
-        userDataHeader.status === text.done ? "1585472544360" : "1585472556811"
-      );
-    }
-  }, [searchSuccess, setValue]);
-
   useEffect(() => {
     const headerData = JSON.parse(localStorage.getItem("headerData") || "{}");
     const userDataHeader = JSON.parse(
       localStorage.getItem("userDataHeader") || "{}"
     );
-    reset({
-      "1585472454126":
-        userDataHeader?.status === text.done
-          ? "1585472544360"
-          : userDataHeader?.status === text.notDone
-          ? "1585472556811"
-          : "",
-      "4941": headerData?.["4941"],
-      "4942": headerData?.["4942"],
-    });
-  }, [nationalCodeMutate, rfIdMutate]);
+    if (userDataHeader) {
+      reset({
+        "1585472454126":
+          userDataHeader?.status === text.done
+            ? "1585472544360"
+            : userDataHeader?.status === text.notDone
+            ? "1585472556811"
+            : "",
+        "4941": headerData?.["4941"],
+        "4942": headerData?.["4942"],
+        "6620": userDataHeader?.["6620"],
+      });
+    }
+  }, [nationalCodeMutate, rfIdMutate, isShow]);
 
   const onSubmit = (data: IForm) => {
+    console.log(data);
     const newDataInfo = {
       "6620": null,
       "4942": null,
       limit: limit,
       offset: offset,
     };
-    if (data[4942] === "" && data[6620] === "") {
+    if (
+      data[4941] !== undefined &&
+      data[4942] !== undefined &&
+      data[6620] !== undefined &&
+      data[1585472454126] !== ""
+    ) {
+      console.log("form update");
+    } else if (data[4942] === "" && data[6620] === "") {
       searchMutate(newDataInfo);
       reset();
     } else if (data["4942"] !== "") {
@@ -240,6 +237,7 @@ const Header: React.FC<IProps> = ({
           {...register("1585472454126")}
         />
       </div>
+
       <Button
         fieldClassName="w-full"
         type="submit"

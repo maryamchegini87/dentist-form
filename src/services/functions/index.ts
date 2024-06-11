@@ -26,8 +26,8 @@ export const requestFn = async (
   });
 };
 
-// react query request
-
+//----------------------------------------------------------------------------------------------------
+//test version:
 interface IRequestFunctionParams {
   jobId?: number;
   dataInfo?: object | FormData;
@@ -44,15 +44,51 @@ export const requestFunction = async ({
   page = DEFAULT_PAGE,
   pageSize = DEFAULT_PAGE_SIZE,
 }: IRequestFunctionParams) => {
-  const token = localStorage.getItem("token");
-  const detail = dataInfo ? bToA(dataInfo) : bToA({});
   const formData = new FormData();
-  formData.append("detail", detail);
+  const newDataInfo = {};
+
+  for (const key in dataInfo) {
+    if (key.startsWith("file_")) {
+      //@ts-expect-error Explanation: FormData's key must be a string.
+      // Append file to FormData directly
+      formData.append(key, dataInfo[key][0]);
+    } else {
+      //@ts-expect-error Explanation: FormData's key must be a string.
+      newDataInfo[key] = dataInfo[key];
+    }
+  }
+
+  const token = localStorage.getItem("token");
+  const detail = {};
+
+  // Iterate through newDataInfo to include it in detail
+  for (const key in newDataInfo) {
+    //@ts-expect-error Explanation: FormData's key must be a string.
+    detail[key] = newDataInfo[key];
+  }
+
+  // Include file in detail
+  for (const key in dataInfo) {
+    if (key.startsWith("file_")) {
+      //@ts-expect-error Explanation: FormData's key must be a string.
+      // Assuming you want to include the file in detail
+      detail[key] = dataInfo[key][0].name;
+      // You can include whatever file information you need
+    }
+  }
+
+  // const detailBase64 = bToA(detail);
+  const detailBase64 = detail ? bToA(detail) : bToA({});
+
+  formData.append("detail", detailBase64);
   formData.append("jobId", `${jobId}`);
   formData.append("token", `${token}`);
   formData.append("gwt", GWT);
-  formData.append("offset", ((page - 1) * pageSize).toString());
-  formData.append("limit", pageSize.toString());
+
+  if (page && pageSize) {
+    formData.append("limit", pageSize.toString());
+    formData.append("offset", ((page - 1) * pageSize).toString());
+  }
 
   const response = await axios({
     method: "POST",
@@ -64,27 +100,48 @@ export const requestFunction = async ({
   });
   return response.data;
 };
+//--------------------------------------------------------------------------------------------------
+// react query request Mr.Monzavi version:
 
-// react query request
+// interface IRequestFunctionParams {
+//   jobId?: number;
+//   dataInfo?: object | FormData;
+//   page?: number;
+//   pageSize?: number;
+// }
 
-// export const requestFunction = async (
-//   jobId?: number,
-//   dataInfo?: object | FormData,
-//   blobInfo?: object
-// ) => {
-//   const token = localStorage.getItem("token");
+// const DEFAULT_PAGE = 1;
+// const DEFAULT_PAGE_SIZE = 10;
+
+// export const requestFunction = async ({
+//   jobId,
+//   dataInfo,
+//   page = DEFAULT_PAGE,
+//   pageSize = DEFAULT_PAGE_SIZE,
+// }: IRequestFunctionParams) => {
 //   const formData = new FormData();
-//   for (const key in blobInfo) {
-//     dataInfo ? [key] : "blob";
-//     //@ts-expect-error Explain: it's an object
-//     formData.append(key, blobInfo[key]);
+//   const  newDataInfo = {};
+
+//   for (const key in dataInfo) {
+//     if (key.startsWith("file_")) {
+//       formData.append(key, dataInfo.file_12787[0]);
+//     } else {
+//       newDataInfo[key] = dataInfo[key];
+//     }
 //   }
-//   const detail = dataInfo ? bToA(dataInfo) : bToA({});
+
+//   const token = localStorage.getItem("token");
+//   const detail = newDataInfo ? bToA(newDataInfo) : bToA({});
+
 //   formData.append("detail", detail);
 //   formData.append("jobId", `${jobId}`);
 //   formData.append("token", `${token}`);
 //   formData.append("gwt", GWT);
-
+//   formData.append("offset", ((page - 1) * pageSize).toString());
+//   formData.append("limit", pageSize.toString());
+//   console.log("THis is Detail:", detail);
+//   console.log("THis is newDataInfo:", JSON.stringify(newDataInfo));
+//   console.log("THis is atob:", atob(detail));
 //   const response = await axios({
 //     method: "POST",
 //     url: baseURL,

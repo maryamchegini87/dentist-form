@@ -1,11 +1,11 @@
-import { IsNotEmpty } from "class-validator";
+import { IsOptional } from "class-validator";
 
 export class OpgUploaderDto {
-  @IsNotEmpty()
+  @IsOptional()
   "1578722574644": FileList | null;
   // opgFile?: string;
 
-  @IsNotEmpty()
+  @IsOptional()
   "1578722579550": string;
   // description?: string;
 }

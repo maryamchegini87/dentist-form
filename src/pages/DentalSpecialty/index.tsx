@@ -69,8 +69,8 @@ const DentalSpecialty = () => {
     setValue("1561376502549", acceptedRadioGraphyLocation);
   };
 
+  const values = JSON.parse(`${localStorage.getItem("headerData")}`);
   useEffect(() => {
-    const values = JSON.parse(`${localStorage.getItem("headerData")}`);
     if (values) {
       reset({
         "1543987214004": values[1543987214004],
@@ -457,6 +457,7 @@ const DentalSpecialty = () => {
             <Textarea
               label={text.q20}
               id="1560343507660"
+              value={values && values[1560343507660]}
               {...register("1560343507660")}
             />
           </div>

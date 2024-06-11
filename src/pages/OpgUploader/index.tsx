@@ -1,44 +1,74 @@
-import { useEffect, useState } from "react";
+import { ChangeEvent, useState } from "react";
 
 import Header from "components/header";
-import { TextInput } from "components/partials";
+import { Button, TextInput } from "components/partials";
 import Textarea from "components/partials/Textarea";
+import Toastify from "components/toastify";
 import {
   Opg_Upload_Get_By_Id_JobId,
   Opg_Upload_Get_By_RfId_JobId,
   Opg_Upload_Show_Header_Table_JobId,
+  Opg_Upload_Submit_JobId,
 } from "constants/services";
-import { OpgUploaderDto } from "dto/OpgUploaderDto.dto";
 import { useForm } from "react-hook-form";
+import { requestFunction } from "services/functions";
 
-import { classValidatorResolver } from "@hookform/resolvers/class-validator";
+import { useMutation } from "@tanstack/react-query";
 
 import styles from "./styles.module.scss";
 import { text } from "./text";
 
+interface ITableData {
+  file_1578722574644: FileList | null; // Modified to accept FileList or null
+  "1578722574644": string;
+}
+
 const OpgUploader = () => {
   const [render, setRender] = useState(false);
+  const [fileInfo, setFileInfo] = useState<FileList | null>(null);
 
   const {
     register,
-    // handleSubmit,
-    reset,
-    setValue,
+    handleSubmit,
+    // setValue,
     formState: { errors },
-  } = useForm<OpgUploaderDto>({
+  } = useForm<ITableData>({
     mode: "all",
-    resolver: classValidatorResolver(OpgUploaderDto),
   });
 
-  useEffect(() => {
-    const values = JSON.parse(`${localStorage.getItem("headerData")}`);
-    if (values) {
-      reset({
-        "1578722574644": values[1578722574644],
-        "1578722579550": values[1578722579550],
+  const values = JSON.parse(`${localStorage.getItem("headerData")}`);
+
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    setFileInfo(files);
+  };
+
+  const {
+    mutate: submitMutate,
+    isError: submitError,
+    isSuccess: submitSuccess,
+  } = useMutation({
+    mutationKey: ["Submit Files", Opg_Upload_Submit_JobId],
+    mutationFn: async (dataInfo: object) => {
+      const response = await requestFunction({
+        jobId: Opg_Upload_Submit_JobId,
+        dataInfo,
       });
+      console.log("response", response);
+      return response.data;
+    },
+  });
+
+  const onSubmit = (data: ITableData) => {
+    try {
+      data.file_1578722574644 = fileInfo;
+      console.log("data", data);
+      submitMutate(data);
+      // console.log("data test subm", data);
+    } catch (error) {
+      console.error("Submission failed:", error);
     }
-  }, [render]);
+  };
 
   return (
     <div className={styles.container}>
@@ -48,30 +78,30 @@ const OpgUploader = () => {
         ShowJobId={Opg_Upload_Show_Header_Table_JobId}
         setRender={setRender}
       />
-      <form>
-        {/* {uploadError && <Toastify id={8} getError={uploadError} />}  */}
+      <form onSubmit={handleSubmit(onSubmit)}>
+        {submitError && <Toastify postError={submitError} id={2} />}
+        {submitSuccess && <Toastify isSuccess={submitSuccess} id={3} />}
+
         <div className={styles.content}>
           <TextInput
             label={text.opgUpload}
             type="file"
             isError={!!errors[1578722574644]}
             id="1578722574644"
-            {...register("1578722574644")}
-            onChange={(e) => setValue("1578722574644", e.target.files)}
+            // {...register("1578722574644", {
+            //   required: true,
+            // })}
+            onChange={handleFileChange}
           />
           <Textarea
             label={text.description}
-            isError={!!errors[1578722579550]}
             id="1578722579550"
-            {...register("1578722579550")}
+            value={values && values[1578722579550]}
+            // {...register("1578722579550")}
           />
-          {/* <div className="flex justify-end">
-            <Button
-              type="submit"
-              buttonName={text.submit}
-              isLoading={uploadPending}
-            />
-          </div> */}
+          <div className="flex justify-end">
+            <Button type="submit" buttonName={text.submit} />
+          </div>
         </div>
       </form>
     </div>
