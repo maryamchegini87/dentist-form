@@ -1,4 +1,9 @@
-import { DashboardSVG, DentalSVG, OpgSVG } from "assets/SVG";
+import {
+  DentalDashboardSVG,
+  DentalSVG,
+  OPGDashboardSVG,
+  OpgSVG,
+} from "assets/SVG";
 import Card from "components/card";
 import {
   DENTAL_SPECIALTY,
@@ -23,10 +28,10 @@ const DentistryHome = () => {
       </Link>
 
       <Link to={REPORTS_DASHBOARD}>
-        <Card title={text.reportsDashboard} headerIcon={DashboardSVG} />
+        <Card title={text.reportsDashboard} headerIcon={DentalDashboardSVG} />
       </Link>
       <Link to={OPG_DASHBOARD}>
-        <Card title={text.opgDashboard} headerIcon={DashboardSVG} />
+        <Card title={text.opgDashboard} headerIcon={OPGDashboardSVG} />
       </Link>
     </div>
   );
