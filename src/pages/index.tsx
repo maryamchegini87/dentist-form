@@ -17,7 +17,7 @@ const ENasim: React.FC = () => {
   // JUST IN DEVELOPMENT MODE
 
   const token =
-    "aphuvkorivqfhwejpudnxfhscibyefedbypucbkcxmrumgmfvljpvjxkulfrkkjdbtkxibiqmjrivotwyiykywlrfbxitgbo";
+    "vibsogggvppeorjupammifaarxvfnnwgvuoktxwhxbsrcsixyntndbogsewnkrlvmemookoxsewrtcamgfnybdjklaafivjb";
   localStorage.setItem("token", token);
 
   // const [isAuthorized, setIsAuthorized] = useState(null);

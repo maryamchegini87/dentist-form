@@ -1,4 +1,4 @@
-import { ChangeEvent, useState } from "react";
+import { ChangeEvent, useEffect, useState } from "react";
 
 import Header from "components/header";
 import { Button, TextInput } from "components/partials";
@@ -21,28 +21,77 @@ import { text } from "./text";
 interface ITableData {
   file_1578722574644: FileList | null; // Modified to accept FileList or null
   "1578722574644": string;
+  "1578722579550": string;
 }
 
 const OpgUploader = () => {
   const [render, setRender] = useState(false);
   const [fileInfo, setFileInfo] = useState<FileList | null>(null);
+  const [fileUrl, setFileUrl] = useState<string | null>(null);
+
   console.log(render);
   const {
-    // register,
+    register,
+    reset,
     handleSubmit,
-    // setValue,
     formState: { errors },
   } = useForm<ITableData>({
     mode: "all",
   });
 
+  //useEffect for getting the OPG file from the localStorage:
+  useEffect(() => {
+    const storedData = localStorage.getItem("headerData");
+    if (storedData) {
+      try {
+        const values = JSON.parse(storedData);
+        if (values && values["1578722574644"]) {
+          const fileLink = values["1578722574644"];
+          reset({
+            "1578722574644": fileLink,
+          });
+          setFileUrl(fileLink);
+        }
+      } catch (error) {
+        console.error("Failed to parse stored data:", error);
+      }
+    }
+  }, [render]);
+
+  //Function to handle received file and showing it in a new tab:
+  const handleButtonClick = () => {
+    if (fileUrl) {
+      const fullUrl = window.location.origin + fileUrl;
+      window.open(fullUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  //Rendering the button element to show the OPG file:
+  let buttonElement = null;
+  if (fileUrl && fileUrl !== null && fileUrl !== undefined && fileUrl !== "") {
+    buttonElement = (
+      <button
+        type="button"
+        onClick={handleButtonClick}
+        className="flex flex-row items-center gap-2"
+      >
+        <Button buttonName={text.q7} />
+      </button>
+    );
+  } else if (fileUrl === null || undefined) {
+    buttonElement = <h1>{text.empty}</h1>;
+  }
+
+  //Setting person data in the forms:
   const values = JSON.parse(`${localStorage.getItem("headerData")}`);
 
+  //Getting File from the upload input:
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     setFileInfo(files);
   };
 
+  //Mutate function for submitting OPG file:
   const {
     mutate: submitMutate,
     isError: submitError,
@@ -59,12 +108,13 @@ const OpgUploader = () => {
     },
   });
 
+  //Submitting OPG file
   const onSubmit = (data: ITableData) => {
     try {
       data.file_1578722574644 = fileInfo;
-      console.log("data", data);
+      // console.log("data", data);
       submitMutate(data);
-      // console.log("data test subm", data);
+      console.log("data test subm", data);
     } catch (error) {
       console.error("Submission failed:", error);
     }
@@ -83,14 +133,16 @@ const OpgUploader = () => {
         {submitSuccess && <Toastify isSuccess={submitSuccess} id={3} />}
 
         <div className={styles.content}>
+          {buttonElement}
           <TextInput
             label={text.opgUpload}
             type="file"
             isError={!!errors[1578722574644]}
             id="1578722574644"
-            // {...register("1578722574644", {
-            //   required: true,
-            // })}
+            {...register("1578722574644", {
+              required: true,
+            })}
+            // value={values && values[1578722574644]}
             onChange={handleFileChange}
           />
           <Textarea
@@ -99,7 +151,7 @@ const OpgUploader = () => {
             value={values && values[1578722579550]}
             // {...register("1578722579550")}
           />
-          <div className="flex justify-end">
+          <div className="flex justify-center">
             <Button type="submit" buttonName={text.submit} />
           </div>
         </div>

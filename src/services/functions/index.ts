@@ -84,11 +84,15 @@ export const requestFunction = async ({
   formData.append("jobId", `${jobId}`);
   formData.append("token", `${token}`);
   formData.append("gwt", GWT);
+  formData.append("limit", pageSize.toString());
+  formData.append("offset", ((page - 1) * pageSize).toString());
 
-  if (page && pageSize) {
-    formData.append("limit", pageSize.toString());
-    formData.append("offset", ((page - 1) * pageSize).toString());
-  }
+  console.log("THis is Detail:", detailBase64);
+  console.log("THis is newDataInfo:", JSON.stringify(newDataInfo));
+  // console.log("THis is atob:", bToA({ detailBase64 }));
+
+  // if (page && pageSize) {
+  // }
 
   const response = await axios({
     method: "POST",
@@ -98,6 +102,7 @@ export const requestFunction = async ({
       "Content-Type": "multipart/form-data",
     },
   });
+  // console.log("(RF log)Server Response: ", response.data);
   return response.data;
 };
 //--------------------------------------------------------------------------------------------------
