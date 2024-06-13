@@ -74,9 +74,9 @@ const ENasim: React.FC = () => {
     localStorage.removeItem("userDataHeader");
   }, []);
 
-  // // if (isError) {
-  // //   return <ErrorPage message={error.message || "Server Error"} />;
-  // // }
+  // if (isError) {
+  //   return <ErrorPage message={error.message || "Server Error"} />;
+  // }
 
   // if (isAuthorized === false) {
   //   return <UnauthorizedPage />;
@@ -86,6 +86,10 @@ const ENasim: React.FC = () => {
       className={styles.container}
       style={{
         backgroundImage: `url(${backgroundImg})`,
+        width: "100%",
+        height: "100%",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
       }}
     >
       <Navbar />

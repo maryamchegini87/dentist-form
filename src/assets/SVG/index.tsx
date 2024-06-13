@@ -39,7 +39,8 @@ export { default as VideoSVG } from "./CardSVG/VideoEnabled.svg";
 export { default as DentalSVG } from "./CardSVG/Dental.svg";
 export { default as OpgSVG } from "./CardSVG/OPG.svg";
 export { default as ReportsSVG } from "./CardSVG/Reports.svg";
-export { default as DashboardSVG } from "./CardSVG/Dashboard.svg";
+export { default as OPGDashboardSVG } from "./CardSVG/OPGDashboard.svg";
+export { default as DentalDashboardSVG } from "./CardSVG/DentalDashboard.svg";
 
 // Disabled Cards
 export { default as DrugAbuseDisabled } from "./CardSVG/DrugAbuseDisabled.svg";

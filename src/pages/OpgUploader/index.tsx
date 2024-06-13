@@ -26,9 +26,9 @@ interface ITableData {
 const OpgUploader = () => {
   const [render, setRender] = useState(false);
   const [fileInfo, setFileInfo] = useState<FileList | null>(null);
-
+  console.log(render);
   const {
-    register,
+    // register,
     handleSubmit,
     // setValue,
     formState: { errors },
