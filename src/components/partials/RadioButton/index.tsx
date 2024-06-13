@@ -34,6 +34,7 @@ export const RadioButton = forwardRef<Ref, IProps>(
       wrapperClassName,
       questionContentStyles,
       options,
+      isError,
       guideContent,
       educationalContent,
       // radioButtonWrapper,
@@ -74,7 +75,9 @@ export const RadioButton = forwardRef<Ref, IProps>(
         <div className={classNames(styles.radioContent, fieldClassName)}>
           {options.map((option, index) => (
             <label
-              className={classNames(styles.radioLabel, buttonClassName)}
+              className={classNames(styles.radioLabel, buttonClassName, {
+                [styles.fieldError]: isError,
+              })}
               key={index}
             >
               <input
