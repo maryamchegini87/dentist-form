@@ -3,6 +3,7 @@ import { forwardRef, InputHTMLAttributes, ReactNode, useState } from "react";
 import { GuideIcon } from "assets/SVG";
 import classNames from "classnames";
 import Modal from "components/modal";
+import { FieldError } from "react-hook-form";
 import { IOption } from "types";
 
 import styles from "./styles.module.scss";
@@ -10,9 +11,12 @@ import styles from "./styles.module.scss";
 interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   labelClassName?: string;
+  inputClassName?: string;
   fieldClassName?: string;
+  questionContentStyles?: string;
+  wrapperClassName?: string;
   options: IOption[];
-  isError?: boolean;
+  isError?: false | FieldError | boolean;
   guideContent?: ReactNode;
   educationalContent?: ReactNode;
 }
@@ -24,9 +28,13 @@ export const CheckBox = forwardRef<Ref, IProps>(
     {
       label,
       // labelClassName,
+      inputClassName,
+      wrapperClassName,
       fieldClassName,
       options,
       guideContent,
+      questionContentStyles,
+      isError,
       educationalContent,
       ...props
     },
@@ -37,8 +45,14 @@ export const CheckBox = forwardRef<Ref, IProps>(
       useState(false);
 
     return (
-      <div className={styles.content}>
-        <div className={styles.questionContent}>
+      <div
+        className={classNames(styles.content, wrapperClassName, {
+          [styles.fieldError]: isError,
+        })}
+      >
+        <div
+          className={classNames(styles.questionContent, questionContentStyles)}
+        >
           <label
             // className={classNames(styles.label, labelClassName)}
             htmlFor={props.id}
@@ -64,11 +78,22 @@ export const CheckBox = forwardRef<Ref, IProps>(
             </div>
           )}
         </div>
-        <div className={styles.checkBoxContent}>
+        <div
+          className={classNames(styles.checkBoxContent, {
+            [styles.fieldError]: isError,
+          })}
+        >
           {options.map((option, index) => (
-            <label className={styles.checkBoxLabel} key={index}>
+            <label
+              className={classNames(styles.checkBoxLabel, inputClassName, {
+                [styles.fieldError]: isError,
+              })}
+              key={index}
+            >
               <input
-                className={classNames(styles.checkBoxIcon, fieldClassName)}
+                className={classNames(styles.checkBoxIcon, fieldClassName, {
+                  [styles.fieldError]: isError,
+                })}
                 type="checkbox"
                 value={option.value}
                 {...props}
