@@ -2,6 +2,7 @@ import {
   FC,
   HTMLAttributes,
   MouseEvent,
+  useEffect,
 } from 'react';
 
 import { CloseButtonIcon } from 'assets/SVG';
@@ -22,9 +23,19 @@ const Modal: FC<ModalProps> = ({
   className,
   ...rest
 }) => {
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.body.style.overflowY = "scroll";
+    };
+  }, []);
+
   const handleClickOutside = (event: MouseEvent<HTMLDivElement>) => {
     if (event.target === event.currentTarget) {
       onClose();
+      document.body.style.overflow = "scroll";
     }
   };
 
