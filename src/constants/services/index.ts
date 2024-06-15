@@ -1,4 +1,4 @@
-export const baseURL = `https://self-declaration.salamatehr.ir/EGW/`;
+export const baseURL = `https://dentistry.salamatehr.ir/EGW/`;
 
 export const GWT =
   "a8e4e8869d350933d98ed772f40364dd37a63084d415ee512768b460d7c01db9";
