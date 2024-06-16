@@ -1,29 +1,22 @@
-import {
-  ChangeEvent,
-  useEffect,
-  useState,
-} from 'react';
+import { ChangeEvent, useEffect, useState } from "react";
 
-import Header from 'components/header';
-import {
-  Button,
-  TextInput,
-} from 'components/partials';
-import Textarea from 'components/partials/Textarea';
-import Toastify from 'components/toastify';
+import Header from "components/header";
+import { Button, TextInput } from "components/partials";
+import Textarea from "components/partials/Textarea";
+import Toastify from "components/toastify";
 import {
   Opg_Upload_Get_By_Id_JobId,
   Opg_Upload_Get_By_RfId_JobId,
   Opg_Upload_Show_Header_Table_JobId,
   Opg_Upload_Submit_JobId,
-} from 'constants/services';
-import { useForm } from 'react-hook-form';
-import { requestFunction } from 'services/functions';
+} from "constants/services";
+import { useForm } from "react-hook-form";
+import { requestFunction } from "services/functions";
 
-import { useMutation } from '@tanstack/react-query';
+import { useMutation } from "@tanstack/react-query";
 
-import styles from './styles.module.scss';
-import { text } from './text';
+import styles from "./styles.module.scss";
+import { text } from "./text";
 
 interface ITableData {
   file_1578722574644: FileList | null; // Modified to accept FileList or null
