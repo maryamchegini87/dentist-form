@@ -6,7 +6,7 @@ export default function GotoUp() {
   window.addEventListener("scroll", checkScrollTop);
   function checkScrollTop() {
     if (!status && window.pageYOffset > 600) {
-      setButton("bottom-9 right-5");
+      setButton("bottom-2 right-5");
       setStatus(true);
     } else if (status && window.pageYOffset <= 600) {
       setButton("bottom-[1750px] right-1");
@@ -19,13 +19,13 @@ export default function GotoUp() {
   return (
     <div
       onClick={scrollTop}
-      className={`bg-blue-400 w-[50px] h-[50px] flex items-center justify-center transition-all duration-[1200ms] ease-in-out  rounded-full cursor-pointer fixed ${button} z-10`}
+      className={`bg-ownPurple-500 w-[50px] h-[50px] flex items-center justify-center transition-all duration-[1200ms] ease-in-out  rounded-full cursor-pointer fixed ${button} z-10`}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 24 24"
         fill="currentColor"
-        className="h-10 w-10"
+        className="h-10 w-10 text-white"
       >
         <path
           fillRule="evenodd"

@@ -1,11 +1,11 @@
-import React, { useEffect } from "react";
+import React, { useEffect } from 'react';
 
-import backgroundImg from "assets/bgDentistry.jpg";
-import GotoUp from "components/GoToUp";
-import Navbar from "components/navbar";
-import { Outlet } from "react-router-dom";
+import backgroundImg from 'assets/bgDentistry.jpg';
+import GotoUp from 'components/GoToUp';
+import Navbar from 'components/navbar';
+import { Outlet } from 'react-router-dom';
 
-import styles from "./styles.module.scss";
+import styles from './styles.module.scss';
 
 // import { useMutation } from "@tanstack/react-query";
 // import UnauthorizedPage from "components/error/UnauthorizedPage";
@@ -94,7 +94,6 @@ const ENasim: React.FC = () => {
       }}
     >
       <Navbar />
-      <GotoUp />
       <div className={styles.content}>
         {/* <div className={styles.heading}>
           {userData.last_update_time && (
@@ -102,6 +101,9 @@ const ENasim: React.FC = () => {
           )}
         </div> */}
         <Outlet />
+        <div className="pt-8">
+          <GotoUp />
+        </div>
       </div>
     </div>
   );
