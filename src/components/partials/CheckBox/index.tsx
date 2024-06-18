@@ -1,24 +1,30 @@
-import { forwardRef, InputHTMLAttributes, ReactNode, useState } from "react";
+import {
+  forwardRef,
+  InputHTMLAttributes,
+  ReactNode,
+  useState,
+} from 'react';
 
-import { GuideIcon } from "assets/SVG";
-import classNames from "classnames";
-import Modal from "components/modal";
-import { FieldError } from "react-hook-form";
-import { IOption } from "types";
+import { GuideIcon } from 'assets/SVG';
+import classNames from 'classnames';
+import Modal from 'components/modal';
+import { FieldError } from 'react-hook-form';
+import { IOption } from 'types';
 
-import styles from "./styles.module.scss";
+import styles from './styles.module.scss';
 
 interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
   labelClassName?: string;
   inputClassName?: string;
   fieldClassName?: string;
-  questionContentStyles?: string;
+  questionContent?: string;
   wrapperClassName?: string;
   options: IOption[];
   isError?: false | FieldError | boolean;
   guideContent?: ReactNode;
   educationalContent?: ReactNode;
+  value?: string[];
 }
 
 type Ref = HTMLInputElement;
@@ -29,11 +35,12 @@ export const CheckBox = forwardRef<Ref, IProps>(
       label,
       // labelClassName,
       inputClassName,
+      value,
       wrapperClassName,
       fieldClassName,
       options,
       guideContent,
-      questionContentStyles,
+      questionContent,
       isError,
       educationalContent,
       ...props
@@ -44,15 +51,15 @@ export const CheckBox = forwardRef<Ref, IProps>(
     const [isEducationalContentOpen, setIsEducationalContentOpen] =
       useState(false);
 
+    console.log("value is : ", value);
+
     return (
       <div
         className={classNames(styles.content, wrapperClassName, {
           [styles.fieldError]: isError,
         })}
       >
-        <div
-          className={classNames(styles.questionContent, questionContentStyles)}
-        >
+        <div className={classNames(styles.questionContent, questionContent)}>
           <label
             // className={classNames(styles.label, labelClassName)}
             htmlFor={props.id}
@@ -97,6 +104,9 @@ export const CheckBox = forwardRef<Ref, IProps>(
                 type="checkbox"
                 value={option.value}
                 {...props}
+                checked={value?.some(
+                  (item) => option.value === item.toString()
+                )}
                 ref={ref}
               />
               <span className={styles.checkBoxOption}>{option.label}</span>

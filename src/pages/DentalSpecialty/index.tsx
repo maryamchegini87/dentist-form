@@ -259,6 +259,7 @@ const DentalSpecialty = () => {
               id="1560336506186"
               isError={!!errors["1560336506186"]}
               {...register("1560336506186")}
+              value={values && values["1560336506186"]}
             />
             <CheckBox
               label={text.sq2}
@@ -266,6 +267,7 @@ const DentalSpecialty = () => {
               id="1560336345199"
               isError={!!errors["1560336345199"]}
               {...register("1560336345199")}
+              value={values && values["1560336345199"]}
             />
             <CheckBox
               label={text.sq3}
@@ -273,6 +275,7 @@ const DentalSpecialty = () => {
               id="1560336528778"
               isError={!!errors["1560336528778"]}
               {...register("1560336528778")}
+              value={values && values["1560336528778"]}
             />
             <CheckBox
               label={text.sq4}
@@ -280,6 +283,7 @@ const DentalSpecialty = () => {
               id="1560336519929"
               isError={!!errors["1560336519929"]}
               {...register("1560336519929")}
+              value={values && values["1560336519929"]}
             />
           </div>
           <h2 className={styles.titleContent}>{text.q6h}</h2>
@@ -290,6 +294,7 @@ const DentalSpecialty = () => {
               id="1560340269643"
               isError={!!errors["1560340269643"]}
               {...register("1560340269643")}
+              value={values && values["1560340269643"]}
             />
             <CheckBox
               label={text.sq2}
@@ -297,6 +302,7 @@ const DentalSpecialty = () => {
               id="1560340258751"
               isError={!!errors["1560340258751"]}
               {...register("1560340258751")}
+              value={values && values["1560340258751"]}
             />
             <CheckBox
               label={text.sq3}
@@ -304,6 +310,7 @@ const DentalSpecialty = () => {
               id="1560340291336"
               isError={!!errors["1560340291336"]}
               {...register("1560340291336")}
+              value={values && values["1560340291336"]}
             />
             <CheckBox
               label={text.sq4}
@@ -311,6 +318,7 @@ const DentalSpecialty = () => {
               id="1560340282484"
               isError={!!errors["1560340282484"]}
               {...register("1560340282484")}
+              value={values && values["1560340282484"]}
             />
           </div>
           <h2 className={styles.titleContent}>{text.q7h}</h2>
@@ -321,6 +329,7 @@ const DentalSpecialty = () => {
               id="1560340408384"
               isError={!!errors["1560340408384"]}
               {...register("1560340408384")}
+              value={values && values["1560340408384"]}
             />
             <CheckBox
               label={text.sq2}
@@ -328,6 +337,7 @@ const DentalSpecialty = () => {
               id="1560340395704"
               isError={!!errors["1560340395704"]}
               {...register("1560340395704")}
+              value={values && values["1560340395704"]}
             />
             <CheckBox
               label={text.sq3}
@@ -335,6 +345,7 @@ const DentalSpecialty = () => {
               id="1560340452681"
               isError={!!errors["1560340452681"]}
               {...register("1560340452681")}
+              value={values && values["1560340452681"]}
             />
             <CheckBox
               label={text.sq4}
@@ -342,6 +353,7 @@ const DentalSpecialty = () => {
               id="1560340431620"
               isError={!!errors["1560340431620"]}
               {...register("1560340431620")}
+              value={values && values["1560340431620"]}
             />
           </div>
           <h2 className={styles.titleContent}>{text.q8h}</h2>
@@ -352,6 +364,7 @@ const DentalSpecialty = () => {
               id="1560340633172"
               isError={!!errors["1560340633172"]}
               {...register("1560340633172")}
+              value={values && values["1560340633172"]}
             />
             <CheckBox
               label={text.sq2}
@@ -359,6 +372,7 @@ const DentalSpecialty = () => {
               id="1560340621583"
               isError={!!errors["1560340621583"]}
               {...register("1560340621583")}
+              value={values && values["1560340621583"]}
             />
             <CheckBox
               label={text.sq3}
@@ -366,6 +380,7 @@ const DentalSpecialty = () => {
               id="1560340656437"
               isError={!!errors["1560340656437"]}
               {...register("1560340656437")}
+              value={values && values["1560340656437"]}
             />
             <CheckBox
               label={text.sq4}
@@ -373,6 +388,7 @@ const DentalSpecialty = () => {
               id="1560340646101"
               isError={!!errors["1560340646101"]}
               {...register("1560340646101")}
+              value={values && values["1560340646101"]}
             />
           </div>
           <h2 className={styles.titleContent}>{text.q9h}</h2>
@@ -383,6 +399,7 @@ const DentalSpecialty = () => {
               id="1560340767172"
               isError={!!errors["1560340767172"]}
               {...register("1560340767172")}
+              value={values && values["1560340767172"]}
             />
             <CheckBox
               label={text.sq2}
@@ -390,6 +407,7 @@ const DentalSpecialty = () => {
               id="1560340756361"
               isError={!!errors["1560340756361"]}
               {...register("1560340756361")}
+              value={values && values["1560340756361"]}
             />
             <CheckBox
               label={text.sq3}
@@ -397,6 +415,7 @@ const DentalSpecialty = () => {
               id="1560340788083"
               isError={!!errors["1560340788083"]}
               {...register("1560340788083")}
+              value={values && values["1560340788083"]}
             />
             <CheckBox
               label={text.sq4}
@@ -404,6 +423,7 @@ const DentalSpecialty = () => {
               id="1560340778982"
               isError={!!errors["1560340778982"]}
               {...register("1560340778982")}
+              value={values && values["1560340778982"]}
             />
           </div>
           <h2 className={styles.titleContent}>{text.q10h}</h2>
@@ -414,6 +434,7 @@ const DentalSpecialty = () => {
               id="1560340875811"
               isError={!!errors["1560340875811"]}
               {...register("1560340875811")}
+              value={values && values["1560340875811"]}
             />
             <CheckBox
               label={text.sq2}
@@ -421,6 +442,7 @@ const DentalSpecialty = () => {
               id="1560340864786"
               isError={!!errors["1560340864786"]}
               {...register("1560340864786")}
+              value={values && values["1560340864786"]}
             />
             <CheckBox
               label={text.sq3}
@@ -428,6 +450,7 @@ const DentalSpecialty = () => {
               id="1560340899991"
               isError={!!errors["1560340899991"]}
               {...register("1560340899991")}
+              value={values && values["1560340899991"]}
             />
             <CheckBox
               label={text.sq4}
@@ -435,6 +458,7 @@ const DentalSpecialty = () => {
               id="1560340889525"
               isError={!!errors["1560340889525"]}
               {...register("1560340889525")}
+              value={values && values["1560340889525"]}
             />
           </div>
           <h2 className={styles.titleContent}>{text.q11h}</h2>
@@ -445,6 +469,7 @@ const DentalSpecialty = () => {
               id="1561374992142"
               isError={!!errors["1561374992142"]}
               {...register("1561374992142")}
+              value={values && values["1561374992142"]}
             />
             <CheckBox
               label={text.sq2}
@@ -452,6 +477,7 @@ const DentalSpecialty = () => {
               id="1561374976555"
               isError={!!errors["1561374976555"]}
               {...register("1561374976555")}
+              value={values && values["1561374976555"]}
             />
             <CheckBox
               label={text.sq3}
@@ -459,6 +485,7 @@ const DentalSpecialty = () => {
               id="1561375009333"
               isError={!!errors["1561375009333"]}
               {...register("1561375009333")}
+              value={values && values["1561375009333"]}
             />
             <CheckBox
               label={text.sq4}
@@ -466,6 +493,7 @@ const DentalSpecialty = () => {
               id="1561375001414"
               isError={!!errors["1561375001414"]}
               {...register("1561375001414")}
+              value={values && values["1561375001414"]}
             />
           </div>
           <h2 className={styles.titleContent}>{text.q12h}</h2>
@@ -476,6 +504,7 @@ const DentalSpecialty = () => {
               id="1561375064142"
               isError={!!errors["1561375064142"]}
               {...register("1561375064142")}
+              value={values && values["1561375064142"]}
             />
             <CheckBox
               label={text.sq2}
@@ -483,6 +512,7 @@ const DentalSpecialty = () => {
               id="1561375092154"
               isError={!!errors["1561375092154"]}
               {...register("1561375092154")}
+              value={values && values["1561375092154"]}
             />
             <CheckBox
               label={text.sq3}
@@ -490,6 +520,7 @@ const DentalSpecialty = () => {
               id="1561375104183"
               isError={!!errors["1561375104183"]}
               {...register("1561375104183")}
+              value={values && values["1561375104183"]}
             />
             <CheckBox
               label={text.sq4}
@@ -497,6 +528,7 @@ const DentalSpecialty = () => {
               id="1561375190873"
               isError={!!errors["1561375190873"]}
               {...register("1561375190873")}
+              value={values && values["1561375190873"]}
             />
           </div>
           <div className={styles.thirdContent}>
