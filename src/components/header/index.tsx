@@ -1,19 +1,31 @@
 // Import necessary dependencies and components
-import { MouseEventHandler, SetStateAction, useEffect, useState } from "react";
+import {
+  MouseEventHandler,
+  SetStateAction,
+  useEffect,
+  useState,
+} from 'react';
 
-import Modal from "components/modal";
-import { Button, RadioButton, TextInput } from "components/partials";
-import Spinner from "components/spinner";
-import Toastify from "components/toastify";
-import { HeaderDto } from "dto/HeaderDto.dto";
-import { serviceStatusOptions } from "models/Header";
-import { useForm } from "react-hook-form";
-import { requestFunction } from "services/functions";
+import Modal from 'components/modal';
+import {
+  Button,
+  RadioButton,
+  TextInput,
+} from 'components/partials';
+import Spinner from 'components/spinner';
+import Toastify from 'components/toastify';
+import { HeaderDto } from 'dto/HeaderDto.dto';
+import { serviceStatusOptions } from 'models/Header';
+import { useForm } from 'react-hook-form';
+import { requestFunction } from 'services/functions';
 
-import { UseMutateFunction, useMutation } from "@tanstack/react-query";
+import {
+  UseMutateFunction,
+  useMutation,
+} from '@tanstack/react-query';
 
-import styles from "./styles.module.scss";
-import { text } from "./text";
+import styles from './styles.module.scss';
+import { text } from './text';
 
 interface IProps {
   mutate?: UseMutateFunction<unknown, Error, HeaderDto>;
@@ -146,11 +158,11 @@ const Header: React.FC<IProps> = ({
   }, [page]);
 
   useEffect(() => {
-    const headerData = JSON.parse(localStorage.getItem("headerData") || "{}");
+    const headerData = JSON.parse(`${localStorage.getItem("headerData")}`);
     const userDataHeader = JSON.parse(
-      localStorage.getItem("userDataHeader") || "{}"
+      `${localStorage.getItem("userDataHeader")}`
     );
-    if (userDataHeader) {
+    if (userDataHeader && headerData) {
       reset({
         "1585472454126":
           userDataHeader?.status === text.done
@@ -166,7 +178,7 @@ const Header: React.FC<IProps> = ({
   }, [nationalCodeMutate, rfIdMutate, isShow]);
 
   const onSubmit = (data: IForm) => {
-    console.log(data);
+    console.log("data regisetr is : ", data);
     const newDataInfo = {
       "6620": null,
       "4942": null,
