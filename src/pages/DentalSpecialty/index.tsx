@@ -35,10 +35,6 @@ export interface ITableData {
   radioGraphyLocation: string;
 }
 
-// type Values = {
-//   [key: string]: string;
-// };
-
 const DentalSpecialty = () => {
   const {
     register,
@@ -54,7 +50,6 @@ const DentalSpecialty = () => {
 
   const [tableData, setTableData] = useState<ITableData[]>([]);
   const [render, setRender] = useState(false);
-  // const [valuess, setValuess] = useState([]);
 
   const radioGraphyType: string | string[] = watch("1560343406066") || "";
   const radioGraphyLocation: string | string[] = watch("1561376502549") || "";
@@ -87,74 +82,6 @@ const DentalSpecialty = () => {
 
   const values = JSON.parse(`${localStorage.getItem("headerData")}`);
 
-  // useEffect(() => {
-  //   const values = JSON.parse(`${localStorage.getItem("headerData")}`);
-  //   setValues(values);
-  // }, []);
-
-  // useEffect(() => {
-  //   const defaultKeys = [
-  //     "1543987214004",
-  //     "1560334536736",
-  //     "1526460205719",
-  //     "1560334844270",
-  //     "1560332366677",
-  //     "1560335191171",
-  //     "1560353589466",
-  //     // "1560336506186",
-  //     "1560336345199",
-  //     "1560336528778",
-  //     "1560336519929",
-  //     "1560340269643",
-  //     "1560340258751",
-  //     "1560340291336",
-  //     "1560340282484",
-  //     "1560340408384",
-  //     "1560340395704",
-  //     "1560340452681",
-  //     "1560340431620",
-  //     "1560340633172",
-  //     "1560340621583",
-  //     "1560340656437",
-  //     "1560340646101",
-  //     "1560340767172",
-  //     "1560340756361",
-  //     "1560340788083",
-  //     "1560340778982",
-  //     "1560340875811",
-  //     "1560340864786",
-  //     "1560340899991",
-  //     "1560340889525",
-  //     "1561374992142",
-  //     "1561374976555",
-  //     "1561375009333",
-  //     "1561375001414",
-  //     "1561375064142",
-  //     "1561375092154",
-  //     "1561375104183",
-  //     "1561375190873",
-  //     "1544505062170",
-  //     "1544505340930",
-  //     "1560343406066",
-  //     "1561376502549",
-  //     "1561376248831",
-  //     "1560343214474",
-  //     "1578722735957",
-  //     "1560343507660",
-  //   ];
-
-  //   const values = JSON.parse(localStorage.getItem("headerData") || "{}");
-
-  //   const formattedValues = defaultKeys.reduce((acc: Values, key: string) => {
-  //     acc[key] = values[key]?.toString() || "";
-  //     return acc;
-  //   }, {});
-
-  //   setValuess(values);
-
-  //   reset(formattedValues);
-  // }, []);
-
   // Post data to server1
   const {
     mutate,
@@ -168,7 +95,7 @@ const DentalSpecialty = () => {
   });
 
   const onSubmit = (data: DentalSpecialtyDto) => {
-    console.log("data", data);
+    console.log("data", render);
     mutate(data);
   };
 
