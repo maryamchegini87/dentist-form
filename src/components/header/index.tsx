@@ -66,6 +66,8 @@ const Header: React.FC<IProps> = ({
   const limit = pageSize;
   const offset = pageSize * (page - 1);
 
+  const values = JSON.parse(`${localStorage.getItem("headerData")}`);
+
   // request function getById
   const { mutate: nationalCodeMutate, isError: nationalCodeError } =
     useMutation({
@@ -231,6 +233,7 @@ const Header: React.FC<IProps> = ({
           disabled
         />
         <RadioButton
+          value={values && values["1585472454126"]}
           label={text.medicalStatus}
           id="1585472454126"
           options={serviceStatusOptions}

@@ -11,8 +11,13 @@ import styles from "./styles.module.scss";
 // import { AUTH_JobId } from "constants/services";
 // import { requestFn } from "services/functions";
 // import { IToken } from "types";
+// import { useEffect, useState } from "react";
 
 const ENasim: React.FC = () => {
+  // if (isError) {
+  //   return <ErrorPage message={error.message || "Server Error"} />;
+  // }
+
   // JUST IN DEVELOPMENT MODE
 
   const token =
@@ -67,10 +72,6 @@ const ENasim: React.FC = () => {
   //     localStorage.removeItem("userData");
   //   };
   // }, []);
-
-  // if (isError) {
-  //   return <ErrorPage message={error.message || "Server Error"} />;
-  // }
 
   // if (isAuthorized === false) {
   //   return <UnauthorizedPage />;
