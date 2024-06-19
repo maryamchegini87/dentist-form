@@ -15,8 +15,14 @@ import { Link } from "react-router-dom";
 
 import styles from "./styles.module.scss";
 import { text } from "./text";
+import { useEffect } from "react";
 
 const DentistryHome = () => {
+  useEffect(() => {
+    localStorage.removeItem("headerData");
+    localStorage.removeItem("userDataHeader");
+  }, []);
+
   return (
     <div className={styles.container}>
       <Link to={DENTAL_SPECIALTY}>
