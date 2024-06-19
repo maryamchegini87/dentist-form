@@ -192,8 +192,8 @@ const DentalSpecialty = () => {
                 options={radioNatural}
                 id="1543987214004"
                 isError={!!errors["1543987214004"]}
-                {...register("1543987214004")}
                 value={values && values["1543987214004"]}
+                {...register("1543987214004")}
               />
               {watch("1543987214004") === "10361" && (
                 <TextInput

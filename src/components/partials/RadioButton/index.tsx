@@ -20,6 +20,7 @@ interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   guideContent?: ReactNode;
   educationalContent?: ReactNode;
   isError?: boolean;
+  value: string;
 }
 
 type Ref = HTMLInputElement;
@@ -34,6 +35,7 @@ export const RadioButton = forwardRef<Ref, IProps>(
       wrapperClassName,
       questionContentStyles,
       options,
+      value,
       isError,
       guideContent,
       educationalContent,
@@ -80,14 +82,25 @@ export const RadioButton = forwardRef<Ref, IProps>(
               })}
               key={index}
             >
-              <input
-                className={classNames(styles.radioInput)}
-                type="radio"
-                value={option.value}
-                checked={props?.value == option.value}
-                {...props}
-                ref={ref}
-              />
+              {value ? (
+                <input
+                  className={classNames(styles.radioInput)}
+                  type="radio"
+                  value={option.value}
+                  checked={value == option.value}
+                  {...props}
+                  ref={ref}
+                />
+              ) : (
+                <input
+                  className={classNames(styles.radioInput)}
+                  type="radio"
+                  value={option.value}
+                  {...props}
+                  ref={ref}
+                />
+              )}
+
               <span className={styles.radioSpan}>{option.label}</span>
             </label>
           ))}
