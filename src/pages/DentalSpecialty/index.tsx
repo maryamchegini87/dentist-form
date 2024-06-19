@@ -1,25 +1,17 @@
-import {
-  useEffect,
-  useState,
-} from 'react';
+import { useEffect, useState } from "react";
 
-import Header from 'components/header';
-import {
-  Button,
-  CheckBox,
-  RadioButton,
-  TextInput,
-} from 'components/partials';
-import Textarea from 'components/partials/Textarea';
-import Table from 'components/table';
-import Toastify from 'components/toastify';
+import Header from "components/header";
+import { Button, CheckBox, RadioButton, TextInput } from "components/partials";
+import Textarea from "components/partials/Textarea";
+import Table from "components/table";
+import Toastify from "components/toastify";
 import {
   Dental_Specialty_Get_By_Id_JobId,
   Dental_Specialty_Get_By_RfId_JobId,
   Dental_Specialty_Show_Header_Table_JobId,
   Dental_Specialty_Submit_JobId,
-} from 'constants/services';
-import { DentalSpecialtyDto } from 'dto/DentalSpecialty.dto';
+} from "constants/services";
+import { DentalSpecialtyDto } from "dto/DentalSpecialty.dto";
 import {
   prosthesisStatus,
   radioGraphyOptions,
@@ -28,15 +20,15 @@ import {
   radioStatus,
   radioYesOrNo,
   tableHeaderItem,
-} from 'models/DentalSpecialty';
-import { useForm } from 'react-hook-form';
-import { requestFunction } from 'services/functions';
+} from "models/DentalSpecialty";
+import { useForm } from "react-hook-form";
+import { requestFunction } from "services/functions";
 
-import { classValidatorResolver } from '@hookform/resolvers/class-validator';
-import { useMutation } from '@tanstack/react-query';
+import { classValidatorResolver } from "@hookform/resolvers/class-validator";
+import { useMutation } from "@tanstack/react-query";
 
-import styles from './styles.module.scss';
-import { text } from './text';
+import styles from "./styles.module.scss";
+import { text } from "./text";
 
 export interface ITableData {
   radioGraphyType: string;
@@ -62,6 +54,7 @@ const DentalSpecialty = () => {
 
   const [tableData, setTableData] = useState<ITableData[]>([]);
   const [render, setRender] = useState(false);
+  const [valuess, setValuess] = useState([]);
 
   const radioGraphyType: string | string[] = watch("1560343406066") || "";
   const radioGraphyLocation: string | string[] = watch("1561376502549") || "";
@@ -94,6 +87,11 @@ const DentalSpecialty = () => {
 
   const values = JSON.parse(`${localStorage.getItem("headerData")}`);
 
+  // useEffect(() => {
+  //   const values = JSON.parse(`${localStorage.getItem("headerData")}`);
+  //   setValues(values);
+  // }, []);
+
   useEffect(() => {
     const defaultKeys = [
       "1543987214004",
@@ -108,7 +106,7 @@ const DentalSpecialty = () => {
       "1560336528778",
       "1560336519929",
       "1560340269643",
-      "1560340258751",
+      // "1560340258751",
       "1560340291336",
       "1560340282484",
       "1560340408384",
@@ -152,12 +150,10 @@ const DentalSpecialty = () => {
       return acc;
     }, {});
 
+    setValuess(values);
+
     reset(formattedValues);
-  }, [render, reset]);
-
-  
-
-  
+  }, [render]);
 
   // Post data to server1
   const {
@@ -258,8 +254,8 @@ const DentalSpecialty = () => {
               options={radioOneToEight}
               id="1560336506186"
               isError={!!errors["1560336506186"]}
+              value={valuess && valuess["1560336506186"]}
               {...register("1560336506186")}
-              value={values && values["1560336506186"]}
             />
             <CheckBox
               label={text.sq2}
