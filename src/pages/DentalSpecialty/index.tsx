@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import Header from "components/header";
 import { Button, CheckBox, RadioButton, TextInput } from "components/partials";
@@ -35,16 +35,16 @@ export interface ITableData {
   radioGraphyLocation: string;
 }
 
-type Values = {
-  [key: string]: string;
-};
+// type Values = {
+//   [key: string]: string;
+// };
 
 const DentalSpecialty = () => {
   const {
     register,
     watch,
     setValue,
-    reset,
+    // reset,
     handleSubmit,
     formState: { errors },
   } = useForm<DentalSpecialtyDto>({
@@ -54,7 +54,7 @@ const DentalSpecialty = () => {
 
   const [tableData, setTableData] = useState<ITableData[]>([]);
   const [render, setRender] = useState(false);
-  const [valuess, setValuess] = useState([]);
+  // const [valuess, setValuess] = useState([]);
 
   const radioGraphyType: string | string[] = watch("1560343406066") || "";
   const radioGraphyLocation: string | string[] = watch("1561376502549") || "";
@@ -92,68 +92,68 @@ const DentalSpecialty = () => {
   //   setValues(values);
   // }, []);
 
-  useEffect(() => {
-    const defaultKeys = [
-      "1543987214004",
-      "1560334536736",
-      "1526460205719",
-      "1560334844270",
-      "1560332366677",
-      "1560335191171",
-      "1560353589466",
-      "1560336506186",
-      "1560336345199",
-      "1560336528778",
-      "1560336519929",
-      "1560340269643",
-      // "1560340258751",
-      "1560340291336",
-      "1560340282484",
-      "1560340408384",
-      "1560340395704",
-      "1560340452681",
-      "1560340431620",
-      "1560340633172",
-      "1560340621583",
-      "1560340656437",
-      "1560340646101",
-      "1560340767172",
-      "1560340756361",
-      "1560340788083",
-      "1560340778982",
-      "1560340875811",
-      "1560340864786",
-      "1560340899991",
-      "1560340889525",
-      "1561374992142",
-      "1561374976555",
-      "1561375009333",
-      "1561375001414",
-      "1561375064142",
-      "1561375092154",
-      "1561375104183",
-      "1561375190873",
-      "1544505062170",
-      "1544505340930",
-      "1560343406066",
-      "1561376502549",
-      "1561376248831",
-      "1560343214474",
-      "1578722735957",
-      "1560343507660",
-    ];
+  // useEffect(() => {
+  //   const defaultKeys = [
+  //     "1543987214004",
+  //     "1560334536736",
+  //     "1526460205719",
+  //     "1560334844270",
+  //     "1560332366677",
+  //     "1560335191171",
+  //     "1560353589466",
+  //     // "1560336506186",
+  //     "1560336345199",
+  //     "1560336528778",
+  //     "1560336519929",
+  //     "1560340269643",
+  //     "1560340258751",
+  //     "1560340291336",
+  //     "1560340282484",
+  //     "1560340408384",
+  //     "1560340395704",
+  //     "1560340452681",
+  //     "1560340431620",
+  //     "1560340633172",
+  //     "1560340621583",
+  //     "1560340656437",
+  //     "1560340646101",
+  //     "1560340767172",
+  //     "1560340756361",
+  //     "1560340788083",
+  //     "1560340778982",
+  //     "1560340875811",
+  //     "1560340864786",
+  //     "1560340899991",
+  //     "1560340889525",
+  //     "1561374992142",
+  //     "1561374976555",
+  //     "1561375009333",
+  //     "1561375001414",
+  //     "1561375064142",
+  //     "1561375092154",
+  //     "1561375104183",
+  //     "1561375190873",
+  //     "1544505062170",
+  //     "1544505340930",
+  //     "1560343406066",
+  //     "1561376502549",
+  //     "1561376248831",
+  //     "1560343214474",
+  //     "1578722735957",
+  //     "1560343507660",
+  //   ];
 
-    const values = JSON.parse(localStorage.getItem("headerData") || "{}");
+  //   const values = JSON.parse(localStorage.getItem("headerData") || "{}");
 
-    const formattedValues = defaultKeys.reduce((acc: Values, key: string) => {
-      acc[key] = values[key]?.toString() || "";
-      return acc;
-    }, {});
+  //   const formattedValues = defaultKeys.reduce((acc: Values, key: string) => {
+  //     acc[key] = values[key]?.toString() || "";
+  //     return acc;
+  //   }, {});
 
-    setValuess(values);
+  //   setValuess(values);
 
-    reset(formattedValues);
-  }, [render]);
+  //   reset(formattedValues);
+  // }, []);
 
   // Post data to server1
   const {
@@ -180,7 +180,6 @@ const DentalSpecialty = () => {
         ShowJobId={Dental_Specialty_Show_Header_Table_JobId}
         setRender={setRender}
       />
-
       <form onSubmit={handleSubmit(onSubmit)}>
         {postError && <Toastify id={7} getError={postError} />}
         {isSuccess && <Toastify id={19} isSuccess={isSuccess} />}
@@ -194,6 +193,7 @@ const DentalSpecialty = () => {
                 id="1543987214004"
                 isError={!!errors["1543987214004"]}
                 {...register("1543987214004")}
+                value={values && values["1543987214004"]}
               />
               {watch("1543987214004") === "10361" && (
                 <TextInput
@@ -201,6 +201,7 @@ const DentalSpecialty = () => {
                   id="1560334536736"
                   isError={!!errors["1560334536736"]}
                   {...register("1560334536736")}
+                  value={values && values["1560334536736"]}
                 />
               )}
             </div>
@@ -211,6 +212,7 @@ const DentalSpecialty = () => {
                 id="1526460205719"
                 isError={!!errors["1526460205719"]}
                 {...register("1526460205719")}
+                value={values && values["1526460205719"]}
               />
               {watch("1526460205719") === "10361" && (
                 <TextInput
@@ -218,6 +220,7 @@ const DentalSpecialty = () => {
                   id="1560334844270"
                   isError={!!errors["1560334844270"]}
                   {...register("1560334844270")}
+                  value={values && values["1560334844270"]}
                 />
               )}
             </div>
@@ -229,6 +232,7 @@ const DentalSpecialty = () => {
                 id="1560332366677"
                 isError={!!errors["1560332366677"]}
                 {...register("1560332366677")}
+                value={values && values["1560332366677"]}
               />
               {watch("1560332366677") === "10361" && (
                 <TextInput
@@ -236,6 +240,7 @@ const DentalSpecialty = () => {
                   id="1560335191171"
                   isError={!!errors["1560335191171"]}
                   {...register("1560335191171")}
+                  value={values && values["1560335191171"]}
                 />
               )}
             </div>
@@ -245,6 +250,7 @@ const DentalSpecialty = () => {
               id="1560353589466"
               isError={!!errors["1560353589466"]}
               {...register("1560353589466")}
+              value={values && values["1560353589466"]}
             />
           </div>
           <h2 className={styles.titleContent}>{text.q5h}</h2>
@@ -254,8 +260,8 @@ const DentalSpecialty = () => {
               options={radioOneToEight}
               id="1560336506186"
               isError={!!errors["1560336506186"]}
-              value={valuess && valuess["1560336506186"]}
               {...register("1560336506186")}
+              value={values && values["1560336506186"]}
             />
             <CheckBox
               label={text.sq2}
@@ -534,6 +540,7 @@ const DentalSpecialty = () => {
               id="1544505062170"
               isError={!!errors["1544505062170"]}
               {...register("1544505062170")}
+              value={values && values["1544505062170"]}
             />
             <RadioButton
               label={text.q14}
@@ -541,6 +548,7 @@ const DentalSpecialty = () => {
               id="1544505340930"
               isError={!!errors["1544505340930"]}
               {...register("1544505340930")}
+              value={values && values["1544505340930"]}
             />
           </div>
           <div className={styles.thirdContent}>
@@ -550,12 +558,14 @@ const DentalSpecialty = () => {
               id="1560343406066"
               isError={!!errors["1560343406066"]}
               {...register("1560343406066")}
+              value={values && values["1560343406066"]}
             />
             <TextInput
               label={text.q16}
               id="1561376502549"
               isError={!!errors["1561376502549"]}
               {...register("1561376502549")}
+              value={values && values["1561376502549"]}
             />
             <h2 className="text-sm">{text.q17}</h2>
             <Button type="button" buttonName={text.save} onClick={onAddDrug} />
@@ -573,6 +583,7 @@ const DentalSpecialty = () => {
               id="1560343214474"
               isError={!!errors["1560343214474"]}
               {...register("1560343214474")}
+              value={values && values["1560343214474"]}
             />
             <RadioButton
               label={text.q19}
@@ -580,12 +591,13 @@ const DentalSpecialty = () => {
               id="1578722735957"
               isError={!!errors["1578722735957"]}
               {...register("1578722735957")}
+              value={values && values["1578722735957"]}
             />
             <Textarea
               label={text.q20}
               id="1560343507660"
               isError={!!errors["1560343507660"]}
-              value={values && values[1560343507660]}
+              value={values && values["1560343507660"]}
               {...register("1560343507660")}
             />
           </div>

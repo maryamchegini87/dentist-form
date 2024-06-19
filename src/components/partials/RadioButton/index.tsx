@@ -84,6 +84,7 @@ export const RadioButton = forwardRef<Ref, IProps>(
                 className={classNames(styles.radioInput)}
                 type="radio"
                 value={option.value}
+                checked={props?.value == option.value}
                 {...props}
                 ref={ref}
               />
