@@ -20,7 +20,7 @@ interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   guideContent?: ReactNode;
   educationalContent?: ReactNode;
   isError?: boolean;
-  value: string;
+  value?: string;
 }
 
 type Ref = HTMLInputElement;
