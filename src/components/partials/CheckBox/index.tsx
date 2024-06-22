@@ -68,8 +68,6 @@ export const CheckBox = forwardRef<Ref, IProps>(
       });
     };
 
-    console.log("test for loop");
-
     return (
       <div
         className={classNames(styles.content, wrapperClassName, {
