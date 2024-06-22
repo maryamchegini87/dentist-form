@@ -47,6 +47,7 @@ const DentalSpecialty = () => {
   const [tableData, setTableData] = useState<ITableData[]>([]);
   const [render, setRender] = useState(false);
   const [formType, setFormType] = useState("");
+  console.log(render);
 
   // const radioGraphyType: string | string[] = watch("1560343406066") || "";
   // const radioGraphyLocation: string | string[] = watch("1561376502549") || "";
