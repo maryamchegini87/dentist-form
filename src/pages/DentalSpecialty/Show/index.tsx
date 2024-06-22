@@ -1,8 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 
 import { Button, CheckBox, RadioButton, TextInput } from "components/partials";
 import Textarea from "components/partials/Textarea";
-import Table from "components/table";
 import { DentalSpecialtyDto } from "dto/DentalSpecialty.dto";
 import {
   prosthesisStatus,
@@ -11,7 +10,6 @@ import {
   radioOneToEight,
   radioStatus,
   radioYesOrNo,
-  tableHeaderItem,
 } from "models/DentalSpecialty";
 import { FieldErrors, UseFormRegister, UseFormWatch } from "react-hook-form";
 
@@ -31,12 +29,12 @@ interface IProps {
   onAccept: () => void;
 }
 
-const ShowForm: React.FC<IProps> = ({
-  watch,
-  tableData,
-  onDeleteData,
-  onAccept,
-}) => {
+const ShowForm: React.FC<IProps> = ({ watch, onAccept }) => {
+  const [page, setPage] = useState(1);
+  // const pageSize = 10;
+  // const limit = pageSize;
+  // const offset = pageSize * (page - 1);
+
   const values = JSON.parse(`${localStorage.getItem("headerData")}`);
   return (
     <div className={styles.bigContent}>
@@ -342,11 +340,82 @@ const ShowForm: React.FC<IProps> = ({
                 buttonName={text.save}
                 onClick={onAddDrug}
               /> */}
-        <Table
+        {/* <Table
           tableHead={tableHeaderItem}
           tableData={tableData}
           onDelete={onDeleteData}
-        />
+        /> */}
+        {/* ================ */}
+        {/* table start */}
+        <div className={styles.tableContent}>
+          <table className={styles.table}>
+            <thead className={styles.tableHead}>
+              <tr className="table-row">
+                <th scope="col" className={styles.firstTableHeadItem}>
+                  {text.row}
+                </th>
+                <th className={styles.centerTableHeadItem}>
+                  {text.typeRadiography}
+                </th>
+                <th className={styles.centerTableHeadItem}>
+                  {text.placeRadiography}
+                </th>
+                <th className={styles.centerTableHeadItem}>{text.delete}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className={styles.tableRowBody}>
+                <td scope="row" className={styles.tableBodyItem}>
+                  {/* {data[12165]} */}
+                </td>
+                <td className={styles.tableBodyItem}>{/* {data[12458]} */}</td>
+                <td className={styles.tableBodyItem}>{/* {data[13856]} */}</td>
+                <td className={styles.tableBodyLastItem}>
+                  <button
+                    type="button"
+                    className={styles.deleteButton}
+                    // onClick={() => handleDelete(data.id_)}
+                  >
+                    {text.delete}
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div className={styles.paginationContent}>
+            <button
+              type="button"
+              className={
+                page === 1
+                  ? `${styles.disabledButton}`
+                  : `${styles.activeButton}`
+              }
+              onClick={() => setPage((old) => Math.max(old - 1, 0))}
+              disabled={page === 1}
+            >
+              {text.previousPage}
+            </button>
+            <p className={styles.pageTextContent}>{page}</p>
+            <button
+              type="button"
+              className={
+                page === 10
+                  ? `${styles.disabledButton}`
+                  : `${styles.activeButton}`
+              }
+              onClick={() => {
+                setPage((old) => old + 1);
+              }}
+              // disabled={userTableData.length < pageSize}
+            >
+              {text.nextPage}
+            </button>
+            {/* {isFetching ? <SquareSpinner /> : null} */}
+          </div>
+        </div>
+        {/* table end */}
+        {/* ================ */}
         <Button type="button" buttonName={text.accept} onClick={onAccept} />
       </div>
       <div className={styles.thirdContent}>

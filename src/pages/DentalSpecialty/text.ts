@@ -30,4 +30,10 @@ export const text = {
   save: "اضافه",
   accept: "تایید",
   show: "نمایش",
+  delete: "حذف",
+  row: "ردیف",
+  typeRadiography: "نوع رادیوگرافی",
+  placeRadiography: "محل رادیوگرافی",
+  previousPage: "قبلی",
+  nextPage: "بعدی",
 };

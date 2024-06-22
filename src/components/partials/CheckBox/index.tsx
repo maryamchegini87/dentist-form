@@ -1,5 +1,11 @@
 // ------------------------------------------------------------------------------- testing version 2
-import { forwardRef, InputHTMLAttributes, ReactNode, useState } from "react";
+import {
+  forwardRef,
+  InputHTMLAttributes,
+  ReactNode,
+  useEffect,
+  useState,
+} from "react";
 
 import { GuideIcon } from "assets/SVG";
 import classNames from "classnames";
@@ -20,7 +26,7 @@ interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   isError?: false | FieldError | boolean;
   guideContent?: ReactNode;
   educationalContent?: ReactNode;
-  value?: string[];
+  value?: string[] | undefined;
 }
 
 type Ref = HTMLInputElement;
@@ -45,6 +51,24 @@ export const CheckBox = forwardRef<Ref, IProps>(
     const [isGuideOpen, setIsGuideOpen] = useState(false);
     const [isEducationalContentOpen, setIsEducationalContentOpen] =
       useState(false);
+    const [values, setValues] = useState<string[] | undefined>(value);
+
+    useEffect(() => {
+      if (value !== (undefined || null)) {
+        setValues(value);
+      }
+    }, [value]);
+
+    const handleCheckboxChange = (optionValue: string) => {
+      setValues((prevValues) => {
+        if (!prevValues) return [optionValue];
+        return prevValues.includes(optionValue)
+          ? prevValues.filter((val) => val !== optionValue)
+          : [...prevValues, optionValue];
+      });
+    };
+
+    console.log("test for loop");
 
     return (
       <div
@@ -85,32 +109,17 @@ export const CheckBox = forwardRef<Ref, IProps>(
               })}
               key={index}
             >
-              {value !== (undefined || null) ? (
-                <input
-                  className={classNames(styles.checkBoxIcon, fieldClassName, {
-                    [styles.fieldError]: isError,
-                  })}
-                  type="checkbox"
-                  value={option.value}
-                  {...props}
-                  // checked={
-                  //   isArray(value) &&
-                  //   value?.some((item: string) => option.value === item)
-                  // }
-                  checked={value?.some((item: string) => option.value == item)}
-                  ref={ref}
-                />
-              ) : (
-                <input
-                  className={classNames(styles.checkBoxIcon, fieldClassName, {
-                    [styles.fieldError]: isError,
-                  })}
-                  type="checkbox"
-                  value={option.value}
-                  {...props}
-                  ref={ref}
-                />
-              )}
+              <input
+                className={classNames(styles.checkBoxIcon, fieldClassName, {
+                  [styles.fieldError]: isError,
+                })}
+                type="checkbox"
+                value={option.value}
+                {...props}
+                checked={values?.some((item: string) => option.value == item)}
+                onClick={() => handleCheckboxChange(option.value)}
+                ref={ref}
+              />
 
               <span className={styles.checkBoxOption}>{option.label}</span>
             </label>
