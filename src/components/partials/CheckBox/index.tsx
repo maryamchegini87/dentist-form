@@ -1,10 +1,4 @@
-import {
-  forwardRef,
-  InputHTMLAttributes,
-  ReactNode,
-  useEffect,
-  useState,
-} from "react";
+import { forwardRef, InputHTMLAttributes, ReactNode, useState } from "react";
 
 import { GuideIcon } from "assets/SVG";
 import classNames from "classnames";
@@ -37,7 +31,7 @@ export const CheckBox = forwardRef<Ref, IProps>(
       label,
       // labelClassName,
       inputClassName,
-      value,
+      // value,
       wrapperClassName,
       fieldClassName,
       options,
@@ -52,20 +46,8 @@ export const CheckBox = forwardRef<Ref, IProps>(
     const [isGuideOpen, setIsGuideOpen] = useState(false);
     const [isEducationalContentOpen, setIsEducationalContentOpen] =
       useState(false);
-    const [showData, setShowData] = useState([]);
-
-    // console.log("value is : ", value);
 
     const values = JSON.parse(`${localStorage.getItem("headerData")}`);
-    // console.log("values?.[`${props.id}`]", values?.[`${props.id}`]);
-
-    useEffect(() => {
-      if (values?.[`${props.id}`] !== undefined) {
-        setShowData(values?.[`${props.id}`]);
-      }
-    }, []);
-
-    console.log(showData);
 
     return (
       <div
@@ -118,7 +100,9 @@ export const CheckBox = forwardRef<Ref, IProps>(
                 type="checkbox"
                 value={option.value}
                 {...props}
-                checked={value?.some((item) => option.value == item)}
+                checked={values?.[`${props.name}`]?.some(
+                  (item: string) => option.value == item
+                )}
                 ref={ref}
               />
               <span className={styles.checkBoxOption}>{option.label}</span>

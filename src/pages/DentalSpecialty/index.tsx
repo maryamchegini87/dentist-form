@@ -1,17 +1,25 @@
-import { useEffect, useState } from "react";
+import {
+  useEffect,
+  useState,
+} from 'react';
 
-import Header from "components/header";
-import { Button, CheckBox, RadioButton, TextInput } from "components/partials";
-import Textarea from "components/partials/Textarea";
-import Table from "components/table";
-import Toastify from "components/toastify";
+import Header from 'components/header';
+import {
+  Button,
+  CheckBox,
+  RadioButton,
+  TextInput,
+} from 'components/partials';
+import Textarea from 'components/partials/Textarea';
+import Table from 'components/table';
+import Toastify from 'components/toastify';
 import {
   Dental_Specialty_Get_By_Id_JobId,
   Dental_Specialty_Get_By_RfId_JobId,
   Dental_Specialty_Show_Header_Table_JobId,
   Dental_Specialty_Submit_JobId,
-} from "constants/services";
-import { DentalSpecialtyDto } from "dto/DentalSpecialty.dto";
+} from 'constants/services';
+import { DentalSpecialtyDto } from 'dto/DentalSpecialty.dto';
 import {
   prosthesisStatus,
   radioGraphyOptions,
@@ -20,15 +28,18 @@ import {
   radioStatus,
   radioYesOrNo,
   tableHeaderItem,
-} from "models/DentalSpecialty";
-import { FormProvider, useForm } from "react-hook-form";
-import { requestFunction } from "services/functions";
+} from 'models/DentalSpecialty';
+import {
+  FormProvider,
+  useForm,
+} from 'react-hook-form';
+import { requestFunction } from 'services/functions';
 
-import { classValidatorResolver } from "@hookform/resolvers/class-validator";
-import { useMutation } from "@tanstack/react-query";
+import { classValidatorResolver } from '@hookform/resolvers/class-validator';
+import { useMutation } from '@tanstack/react-query';
 
-import styles from "./styles.module.scss";
-import { text } from "./text";
+import styles from './styles.module.scss';
+import { text } from './text';
 
 export interface ITableData {
   radioGraphyType: string;
@@ -146,14 +157,14 @@ const DentalSpecialty = () => {
     isError: postError,
     // error: postErrorMessage,
     isSuccess,
-  } = useMutation({
+  } = useMutation({   
     mutationKey: ["postUserData", Dental_Specialty_Submit_JobId],
     mutationFn: (dataInfo: DentalSpecialtyDto) =>
       requestFunction({ jobId: Dental_Specialty_Submit_JobId, dataInfo }),
   });
 
   const onSubmit = (data: DentalSpecialtyDto) => {
-    console.log("data", render);
+    console.log("data", data);
     mutate(data);
   };
 
