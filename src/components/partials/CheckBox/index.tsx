@@ -347,8 +347,6 @@ export const CheckBox = forwardRef<Ref, IProps>(
       useState(false);
     // const [showData, setShowData] = useState([]);
 
-    // console.log("value is : ", value);
-
     // const values = JSON.parse(`${localStorage.getItem("headerData")}`);
     // console.log("values?.[`${props.id}`]", values?.[`${props.id}`]);
 
