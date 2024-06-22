@@ -66,19 +66,19 @@ const DentalSpecialty = () => {
   const [tableData, setTableData] = useState<ITableData[]>([]);
   const [render, setRender] = useState(false);
 
-  const radioGraphyType: string | string[] = watch("1560343406066") || "";
-  const radioGraphyLocation: string | string[] = watch("1561376502549") || "";
+  // const radioGraphyType: string | string[] = watch("1560343406066") || "";
+  // const radioGraphyLocation: string | string[] = watch("1561376502549") || "";
 
-  const newData = {
-    radioGraphyType,
-    radioGraphyLocation,
-  };
+  // const newData = {
+  //   radioGraphyType,
+  //   radioGraphyLocation,
+  // };
 
-  const onAddDrug = () => {
-    if (newData && Object.values(newData).every((value) => value !== "")) {
-      setTableData((prevState) => [...prevState, newData] as ITableData[]);
-    }
-  };
+  // const onAddDrug = () => {
+  //   if (newData && Object.values(newData).every((value) => value !== "")) {
+  //     setTableData((prevState) => [...prevState, newData] as ITableData[]);
+  //   }
+  // };
 
   const onDeleteData = (index: number) => {
     setTableData((prevState) => prevState.filter((_, i) => i !== index));
@@ -149,7 +149,9 @@ const DentalSpecialty = () => {
       });
     }
     // return values;
-  }, [render, reset]);
+  }, [render]);
+
+  const values = JSON.parse(`${localStorage.getItem("headerData")}`);
 
   // Post data to server1
   const {
@@ -250,6 +252,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560336506186"
                 isError={!!errors["1560336506186"]}
+                value={values && values["1560336506186"]}
                 {...register("1560336506186")}
               />
               <CheckBox
@@ -257,6 +260,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560336345199"
                 isError={!!errors["1560336345199"]}
+                value={values && values["1560336345199"]}
                 {...register("1560336345199")}
               />
               <CheckBox
@@ -264,6 +268,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560336528778"
                 isError={!!errors["1560336528778"]}
+                value={values && values["1560336528778"]}
                 {...register("1560336528778")}
               />
               <CheckBox
@@ -271,6 +276,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560336519929"
                 isError={!!errors["1560336519929"]}
+                value={values && values["1560336519929"]}
                 {...register("1560336519929")}
               />
             </div>
@@ -281,6 +287,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340269643"
                 isError={!!errors["1560340269643"]}
+                value={values && values["1560340269643"]}
                 {...register("1560340269643")}
               />
               <CheckBox
@@ -288,6 +295,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340258751"
                 isError={!!errors["1560340258751"]}
+                value={values && values["1560340258751"]}
                 {...register("1560340258751")}
               />
               <CheckBox
@@ -295,6 +303,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340291336"
                 isError={!!errors["1560340291336"]}
+                value={values && values["1560340291336"]}
                 {...register("1560340291336")}
               />
               <CheckBox
@@ -302,6 +311,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340282484"
                 isError={!!errors["1560340282484"]}
+                value={values && values["1560340282484"]}
                 {...register("1560340282484")}
               />
             </div>
@@ -312,6 +322,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340408384"
                 isError={!!errors["1560340408384"]}
+                value={values && values["1560340408384"]}
                 {...register("1560340408384")}
               />
               <CheckBox
@@ -319,6 +330,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340395704"
                 isError={!!errors["1560340395704"]}
+                value={values && values["1560340395704"]}
                 {...register("1560340395704")}
               />
               <CheckBox
@@ -326,6 +338,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340452681"
                 isError={!!errors["1560340452681"]}
+                value={values && values["1560340452681"]}
                 {...register("1560340452681")}
               />
               <CheckBox
@@ -333,6 +346,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340431620"
                 isError={!!errors["1560340431620"]}
+                value={values && values["1560340431620"]}
                 {...register("1560340431620")}
               />
             </div>
@@ -343,6 +357,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340633172"
                 isError={!!errors["1560340633172"]}
+                value={values && values["1560340633172"]}
                 {...register("1560340633172")}
               />
               <CheckBox
@@ -350,6 +365,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340621583"
                 isError={!!errors["1560340621583"]}
+                value={values && values["1560340621583"]}
                 {...register("1560340621583")}
               />
               <CheckBox
@@ -357,6 +373,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340656437"
                 isError={!!errors["1560340656437"]}
+                value={values && values["1560340656437"]}
                 {...register("1560340656437")}
               />
               <CheckBox
@@ -364,6 +381,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340646101"
                 isError={!!errors["1560340646101"]}
+                value={values && values["1560340646101"]}
                 {...register("1560340646101")}
               />
             </div>
@@ -374,6 +392,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340767172"
                 isError={!!errors["1560340767172"]}
+                value={values && values["1560340767172"]}
                 {...register("1560340767172")}
               />
               <CheckBox
@@ -381,6 +400,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340756361"
                 isError={!!errors["1560340756361"]}
+                value={values && values["1560340756361"]}
                 {...register("1560340756361")}
               />
               <CheckBox
@@ -388,6 +408,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340788083"
                 isError={!!errors["1560340788083"]}
+                value={values && values["1560340788083"]}
                 {...register("1560340788083")}
               />
               <CheckBox
@@ -395,6 +416,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340778982"
                 isError={!!errors["1560340778982"]}
+                value={values && values["1560340778982"]}
                 {...register("1560340778982")}
               />
             </div>
@@ -405,6 +427,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340875811"
                 isError={!!errors["1560340875811"]}
+                value={values && values["1560340875811"]}
                 {...register("1560340875811")}
               />
               <CheckBox
@@ -412,6 +435,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340864786"
                 isError={!!errors["1560340864786"]}
+                value={values && values["1560340864786"]}
                 {...register("1560340864786")}
               />
               <CheckBox
@@ -419,6 +443,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340899991"
                 isError={!!errors["1560340899991"]}
+                value={values && values["1560340899991"]}
                 {...register("1560340899991")}
               />
               <CheckBox
@@ -426,6 +451,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1560340889525"
                 isError={!!errors["1560340889525"]}
+                value={values && values["1560340889525"]}
                 {...register("1560340889525")}
               />
             </div>
@@ -436,6 +462,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1561374992142"
                 isError={!!errors["1561374992142"]}
+                value={values && values["1561374992142"]}
                 {...register("1561374992142")}
               />
               <CheckBox
@@ -443,6 +470,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1561374976555"
                 isError={!!errors["1561374976555"]}
+                value={values && values["1561374976555"]}
                 {...register("1561374976555")}
               />
               <CheckBox
@@ -450,6 +478,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1561375009333"
                 isError={!!errors["1561375009333"]}
+                value={values && values["1561375009333"]}
                 {...register("1561375009333")}
               />
               <CheckBox
@@ -457,6 +486,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1561375001414"
                 isError={!!errors["1561375001414"]}
+                value={values && values["1561375001414"]}
                 {...register("1561375001414")}
               />
             </div>
@@ -467,6 +497,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1561375064142"
                 isError={!!errors["1561375064142"]}
+                value={values && values["1561375064142"]}
                 {...register("1561375064142")}
               />
               <CheckBox
@@ -474,6 +505,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1561375092154"
                 isError={!!errors["1561375092154"]}
+                value={values && values["1561375092154"]}
                 {...register("1561375092154")}
               />
               <CheckBox
@@ -481,6 +513,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1561375104183"
                 isError={!!errors["1561375104183"]}
+                value={values && values["1561375104183"]}
                 {...register("1561375104183")}
               />
               <CheckBox
@@ -488,6 +521,7 @@ const DentalSpecialty = () => {
                 options={radioOneToEight}
                 id="1561375190873"
                 isError={!!errors["1561375190873"]}
+                value={values && values["1561375190873"]}
                 {...register("1561375190873")}
               />
             </div>
@@ -522,11 +556,11 @@ const DentalSpecialty = () => {
                 {...register("1561376502549")}
               />
               <h2 className="text-sm">{text.q17}</h2>
-              <Button
+              {/* <Button
                 type="button"
                 buttonName={text.save}
                 onClick={onAddDrug}
-              />
+              /> */}
               <Table
                 tableHead={tableHeaderItem}
                 tableData={tableData}

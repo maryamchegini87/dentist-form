@@ -1,12 +1,17 @@
-import { forwardRef, InputHTMLAttributes, ReactNode, useState } from "react";
+import {
+  forwardRef,
+  InputHTMLAttributes,
+  ReactNode,
+  useState,
+} from 'react';
 
-import { GuideIcon } from "assets/SVG";
-import classNames from "classnames";
-import Modal from "components/modal";
-import { FieldError } from "react-hook-form";
-import { IOption } from "types";
+import { GuideIcon } from 'assets/SVG';
+import classNames from 'classnames';
+import Modal from 'components/modal';
+import { FieldError } from 'react-hook-form';
+import { IOption } from 'types';
 
-import styles from "./styles.module.scss";
+import styles from './styles.module.scss';
 
 interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   label: string;
@@ -19,7 +24,7 @@ interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   isError?: false | FieldError | boolean;
   guideContent?: ReactNode;
   educationalContent?: ReactNode;
-  value?: string[];
+  value?: string | string[];
   field?: string[];
 }
 
