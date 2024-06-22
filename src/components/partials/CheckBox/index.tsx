@@ -25,7 +25,7 @@ interface IProps extends InputHTMLAttributes<HTMLInputElement> {
   isError?: false | FieldError | boolean;
   guideContent?: ReactNode;
   educationalContent?: ReactNode;
-  value?: string[];
+  value?: string | string[];
   field?: string[];
 }
 
@@ -118,7 +118,8 @@ export const CheckBox = forwardRef<Ref, IProps>(
                 type="checkbox"
                 value={option.value}
                 {...props}
-                checked={value?.some((item) => option.value == item)}
+                //@ts-expect-error Explain: has to
+                checked={value?.some((item: string) => option.value == item)}
                 ref={ref}
               />
               <span className={styles.checkBoxOption}>{option.label}</span>
