@@ -29,4 +29,5 @@ export const text = {
   submit: "ذخیره",
   save: "اضافه",
   accept: "تایید",
+  show: "نمایش",
 };
