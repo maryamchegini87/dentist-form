@@ -85,11 +85,7 @@ export const CheckBox = forwardRef<Ref, IProps>(
               >
                 <img src={GuideIcon} alt="guideIcon" />
               </button>
-              <Modal
-                className=""
-                isOpen={isGuideOpen}
-                onClose={() => setIsGuideOpen(false)}
-              >
+              <Modal isOpen={isGuideOpen} onClose={() => setIsGuideOpen(false)}>
                 <div>{guideContent}</div>
               </Modal>
             </div>
@@ -132,7 +128,6 @@ export const CheckBox = forwardRef<Ref, IProps>(
               ArchiveIcon
             </button>
             <Modal
-              className=""
               isOpen={isEducationalContentOpen}
               onClose={() => setIsEducationalContentOpen(false)}
             >
